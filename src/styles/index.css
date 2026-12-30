@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary-green: #0B400B;
+  --color-dark-forest: #062B19;
+  --color-secondary-green: #176338;
+  --color-accent-red: #F02A0A;
+  --color-accent-red-dark: #C21F06;
+  --color-warm-ivory: #F8F7F2;
+  --color-soft-sage: #EDF4ED;
+  --color-white: #FFFFFF;
+  --color-charcoal: #19251E;
+  --color-muted-text: #64716A;
+  --color-border: #DCE5DD;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-warm-ivory);
+    color: var(--color-charcoal);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-secondary-green);
+    outline-offset: 2px;
+  }
+}
+
+/* Fluid editorial display typography */
+.display-hero {
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.display-h2 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.display-h3 {
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.eyebrow {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Subtle wing-inspired geometric pattern derived from the bird emblem */
+.wing-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 95C32 62 64 42 108 26' stroke='%230B400B' stroke-opacity='0.055' stroke-width='1.2'/%3E%3Cpath d='M20 108C46 74 78 52 116 40' stroke='%23176338' stroke-opacity='0.045' stroke-width='1'/%3E%3Cpath d='M2 76C26 48 54 30 92 16' stroke='%230B400B' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.wing-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 130C44 82 88 52 152 32' stroke='%23FFFFFF' stroke-opacity='0.055' stroke-width='1.2'/%3E%3Cpath d='M24 148C62 98 106 66 158 50' stroke='%23EDF4ED' stroke-opacity='0.04' stroke-width='1'/%3E%3Cpath d='M0 104C36 62 76 36 132 18' stroke='%23F02A0A' stroke-opacity='0.07' stroke-width='0.9'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Marquee animation for client strip (pausable on hover) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 44s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper.is-paused .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Safe area bottom padding for mobile sticky action bar */
+.pb-safe-action {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .pb-safe-action {
+    padding-bottom: 0;
+  }
+}
+
+/* Custom scrollbar for subtle polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-warm-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: #b8c6bb;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary-green);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}

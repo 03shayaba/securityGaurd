@@ -1,0 +1,112 @@
+import React, { useState } from 'react';
+import {
+  ShieldCheck,
+  Users,
+  ClipboardCheck,
+  RefreshCcw,
+  FileCheck,
+  MapPin,
+  ChevronDown,
+} from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { WHY_CHOOSE_US } from '@/data/company';
+import { IMAGES } from '@/data/images';
+import { Reveal } from '@/components/common/Reveal';
+
+const ICONS = [ShieldCheck, Users, ClipboardCheck, RefreshCcw, FileCheck, MapPin];
+
+export function WhyChooseUs() {
+  const [openIdx, setOpenIdx] = useState(0);
+
+  return (
+    <section className="py-20 lg:py-28 bg-white border-b border-line">
+      <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+          {/* Left full-height editorial photo */}
+          <Reveal className="lg:col-span-5">
+            <div className="relative h-full min-h-[360px] lg:min-h-[540px] rounded-panel overflow-hidden border border-line bg-brand-forest">
+              <img
+                src={IMAGES.supervisorInspection}
+                alt="Professional Indian security supervisor overseeing operations at a business park"
+                loading="lazy"
+                className="w-full h-full object-cover object-[70%_20%]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-forest/85 via-brand-forest/15 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                <p className="eyebrow text-sage/85 mb-1">Field Accountability</p>
+                <p className="font-heading font-bold text-xl leading-snug">
+                  Consistent supervision backed by seven local branch desks.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right Accordion Benefits */}
+          <Reveal delay={0.08} className="lg:col-span-7 flex flex-col justify-center">
+            <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-3">
+              <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
+              Why Choose Us
+            </p>
+            <h2 className="display-h2 text-brand-forest mb-8">
+              Built Around Discipline,
+              <br />
+              Verification &amp; Support.
+            </h2>
+
+            <div className="divide-y divide-line border-y border-line">
+              {WHY_CHOOSE_US.map((item, idx) => {
+                const Icon = ICONS[idx] || ShieldCheck;
+                const isOpen = openIdx === idx;
+                return (
+                  <div key={item.id}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                      className="w-full py-5 flex items-center justify-between gap-4 text-left group min-h-[60px]"
+                    >
+                      <div className="flex items-center gap-4">
+                        <span
+                          className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                            isOpen
+                              ? 'bg-brand-green text-white'
+                              : 'bg-sage text-brand-secondary group-hover:bg-brand-green/15'
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </span>
+                        <span className="font-heading font-bold text-base sm:text-lg text-brand-forest">
+                          {item.title}
+                        </span>
+                      </div>
+                      <ChevronDown
+                        className={`w-5 h-5 text-muted shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-brand-green' : ''
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25 }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pb-5 pl-14 pr-6 text-sm sm:text-base text-muted leading-relaxed">
+                            {item.description}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
