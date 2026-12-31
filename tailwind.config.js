@@ -5,17 +5,17 @@ export default {
     extend: {
       colors: {
         brand: {
-          green: 'var(--color-primary-green)',
-          forest: 'var(--color-dark-forest)',
-          secondary: 'var(--color-secondary-green)',
-          red: 'var(--color-accent-red)',
-          'red-dark': 'var(--color-accent-red-dark)',
+          green: 'rgb(var(--rgb-primary-green) / <alpha-value>)',
+          forest: 'rgb(var(--rgb-dark-forest) / <alpha-value>)',
+          secondary: 'rgb(var(--rgb-secondary-green) / <alpha-value>)',
+          red: 'rgb(var(--rgb-accent-red) / <alpha-value>)',
+          'red-dark': 'rgb(var(--rgb-accent-red-dark) / <alpha-value>)',
         },
-        ivory: 'var(--color-warm-ivory)',
-        sage: 'var(--color-soft-sage)',
-        charcoal: 'var(--color-charcoal)',
-        muted: 'var(--color-muted-text)',
-        line: 'var(--color-border)',
+        ivory: 'rgb(var(--rgb-warm-ivory) / <alpha-value>)',
+        sage: 'rgb(var(--rgb-soft-sage) / <alpha-value>)',
+        charcoal: 'rgb(var(--rgb-charcoal) / <alpha-value>)',
+        muted: 'rgb(var(--rgb-muted-text) / <alpha-value>)',
+        line: 'rgb(var(--rgb-border) / <alpha-value>)',
       },
       fontFamily: {
         heading: ['Manrope', 'system-ui', 'sans-serif'],

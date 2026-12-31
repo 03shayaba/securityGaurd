@@ -14,6 +14,18 @@
   --color-charcoal: #19251E;
   --color-muted-text: #64716A;
   --color-border: #DCE5DD;
+
+  /* RGB channel variables for Tailwind opacity modifiers (e.g. text-sage/85, bg-brand-forest/90) */
+  --rgb-primary-green: 11 64 11;
+  --rgb-dark-forest: 6 43 25;
+  --rgb-secondary-green: 23 99 56;
+  --rgb-accent-red: 240 42 10;
+  --rgb-accent-red-dark: 194 31 6;
+  --rgb-warm-ivory: 248 247 242;
+  --rgb-soft-sage: 237 244 237;
+  --rgb-charcoal: 25 37 30;
+  --rgb-muted-text: 100 113 106;
+  --rgb-border: 220 229 221;
 }
 
 @layer base {
