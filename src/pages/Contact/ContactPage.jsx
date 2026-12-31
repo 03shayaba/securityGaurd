@@ -30,7 +30,7 @@ export default function ContactPage() {
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Direct Contact Panel */}
-            <Reveal className="lg:col-span-5 bg-brand-forest text-white rounded-panel p-7 sm:p-8 space-y-6">
+            <Reveal className="lg:col-span-5 bg-brand-forest text-white rounded-panel p-5 sm:p-8 space-y-6">
               <div>
                 <p className="eyebrow text-sage/80 mb-2">Direct Enquiry</p>
                 <h2 className="font-heading font-extrabold text-2xl">Corporate Desk</h2>

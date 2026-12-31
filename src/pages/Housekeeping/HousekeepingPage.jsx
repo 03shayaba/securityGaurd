@@ -78,9 +78,9 @@ export default function HousekeepingPage() {
         imageAlt="Commercial floor cleaning and housekeeping staff"
       />
 
-      <section className="py-20 bg-white border-b border-line">
+      <section className="py-10 sm:py-14 lg:py-20 bg-white border-b border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
             <Reveal className="lg:col-span-6">
               <div className="rounded-panel overflow-hidden border border-line aspect-[4/3]">
                 <img
@@ -90,23 +90,23 @@ export default function HousekeepingPage() {
                 />
               </div>
             </Reveal>
-            <Reveal delay={0.1} className="lg:col-span-6 space-y-5">
-              <p className="eyebrow text-brand-secondary flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-brand-red-dark" />
-                Total Quality Management
+            <Reveal delay={0.1} className="lg:col-span-6 space-y-4">
+              <p className="eyebrow text-[11px] sm:text-xs text-brand-secondary flex items-center gap-2 leading-none">
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-red-dark shrink-0" />
+                <span>Total Quality Management</span>
               </p>
-              <h2 className="display-h2 text-brand-forest">
+              <h2 className="font-heading font-extrabold text-brand-forest text-[1.7rem] leading-[1.14] tracking-[-0.025em] sm:text-4xl lg:text-[2.75rem]">
                 Clean environments reflect organizational discipline.
               </h2>
-              <p className="text-base text-muted leading-relaxed">
+              <p className="text-[14.5px] sm:text-base text-muted leading-relaxed">
                 Our housekeeping teams follow structured schedules, defined checklists and active
                 supervision so cleanliness remains consistent across morning peak hours, shift
                 changes and executive visits.
               </p>
-              <ul className="space-y-3 pt-2">
+              <ul className="space-y-2.5 pt-1">
                 {TQM_PILLARS.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-charcoal">
-                    <CheckCircle2 className="w-5 h-5 text-brand-secondary shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-2.5 text-[14px] sm:text-base text-charcoal leading-snug">
+                    <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-brand-secondary shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -116,13 +116,15 @@ export default function HousekeepingPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-ivory">
+      <section className="py-10 sm:py-14 lg:py-20 bg-ivory">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <Reveal className="max-w-2xl mb-12">
-            <p className="eyebrow text-brand-secondary mb-3">Scope of Work</p>
-            <h2 className="display-h2 text-brand-forest">What Our Housekeeping Covers.</h2>
+          <Reveal className="max-w-2xl mb-6 sm:mb-10">
+            <p className="eyebrow text-[11px] sm:text-xs text-brand-secondary mb-2">Scope of Work</p>
+            <h2 className="font-heading font-extrabold text-brand-forest text-[1.65rem] leading-[1.14] tracking-[-0.025em] sm:text-4xl">
+              What Our Housekeeping Covers.
+            </h2>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
             {HOUSEKEEPING_SERVICES.map((svc, idx) => (
               <Reveal
                 key={svc.title}

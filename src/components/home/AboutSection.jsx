@@ -13,12 +13,12 @@ const FEATURES = [
 
 export function AboutSection() {
   return (
-    <section className="py-20 lg:py-28 bg-ivory relative overflow-hidden">
+    <section className="py-10 sm:py-14 lg:py-20 bg-ivory relative overflow-hidden">
       <div className="absolute inset-0 wing-pattern-light opacity-70 pointer-events-none" aria-hidden="true" />
       <div className="relative max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           {/* Asymmetric photo composition */}
-          <Reveal className="lg:col-span-6 relative pb-10 sm:pb-14">
+          <Reveal className="lg:col-span-6 relative pb-0 sm:pb-14">
             <div className="relative rounded-panel overflow-hidden border border-line shadow-elevated aspect-[4/3]">
               <img
                 src={IMAGES.aboutTeam}
@@ -49,7 +49,7 @@ export function AboutSection() {
 
           {/* Editorial Content */}
           <Reveal delay={0.1} className="lg:col-span-6">
-            <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-4">
+            <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-2.5">
               <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
               Who We Are
             </p>
@@ -58,33 +58,30 @@ export function AboutSection() {
               <br />
               Service You Can Rely On.
             </h2>
-            <p className="mt-6 text-base text-muted leading-relaxed">
+            <p className="mt-4 text-[15px] sm:text-base text-muted leading-relaxed">
               NCR Guarding Solutions provides security manpower and facility management services
               for corporate offices, industries, banks, hospitals, malls, hotels, educational
               institutions, construction sites and events.
             </p>
-            <p className="mt-4 text-base text-muted leading-relaxed">
+            <p className="mt-3 text-[15px] sm:text-base text-muted leading-relaxed">
               Operating across Delhi NCR, Jaipur and Agra through seven branch locations, our focus
               is straightforward: verified people, practical training, disciplined daily supervision
               and clear statutory compliance.
             </p>
 
-            <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <ul className="mt-5 pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
               {FEATURES.map((feat) => (
-                <li
-                  key={feat}
-                  className="flex items-center gap-3 bg-white border border-line rounded-lg px-4 py-3"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-brand-secondary shrink-0" />
+                <li key={feat} className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-brand-secondary shrink-0" />
                   <span className="text-sm font-medium text-charcoal">{feat}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-9">
+            <div className="mt-6">
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-2.5 bg-brand-green hover:bg-brand-forest text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors min-h-[48px]"
+                className="group inline-flex items-center gap-2.5 bg-brand-green hover:bg-brand-forest text-white font-semibold text-sm px-6 py-3 rounded-lg transition-colors min-h-[46px]"
               >
                 Discover Our Company
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

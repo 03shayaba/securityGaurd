@@ -19,9 +19,23 @@ export function PageHero({
           <img
             src={image}
             alt={imageAlt}
-            className="w-full h-full object-cover object-center opacity-25"
+            className="w-full h-full object-cover object-[72%_20%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-forest via-brand-forest/90 to-brand-forest/65" />
+          {/* Strong dark-forest gradient on left for text, light on right so image stays vivid */}
+          <div
+            className="absolute inset-0 md:hidden"
+            style={{
+              background:
+                'linear-gradient(105deg, rgba(6,43,25,0.92) 0%, rgba(6,43,25,0.78) 65%, rgba(6,43,25,0.48) 100%)',
+            }}
+          />
+          <div
+            className="hidden md:block absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(96deg, rgba(6,43,25,0.96) 0%, rgba(6,43,25,0.88) 42%, rgba(6,43,25,0.44) 68%, rgba(6,43,25,0.12) 100%)',
+            }}
+          />
         </div>
       )}
 

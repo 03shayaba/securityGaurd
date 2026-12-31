@@ -66,9 +66,9 @@ export default function AboutPage() {
                     <dt className="text-muted">Proprietor</dt>
                     <dd className="font-semibold text-charcoal text-right">{COMPANY.proprietor}</dd>
                   </div>
-                  <div className="flex justify-between gap-4 border-b border-line pb-3">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 border-b border-line pb-3">
                     <dt className="text-muted">Business Category</dt>
-                    <dd className="font-semibold text-charcoal text-right max-w-[220px]">
+                    <dd className="font-semibold text-charcoal sm:text-right sm:max-w-[220px]">
                       {COMPANY.businessCategory}
                     </dd>
                   </div>

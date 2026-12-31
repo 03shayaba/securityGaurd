@@ -11,9 +11,9 @@ export function ServicesExplorer() {
   const current = FEATURED_SERVICES[selected];
 
   return (
-    <section className="py-20 lg:py-28 bg-white border-y border-line">
+    <section className="py-10 sm:py-14 lg:py-20 bg-white border-y border-line">
       <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-7 lg:mb-16">
           <div className="max-w-2xl">
             <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-3">
               <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
@@ -165,31 +165,39 @@ export function ServicesExplorer() {
           </div>
         </div>
 
-        {/* Mobile / Tablet Accessible Accordion */}
-        <div className="lg:hidden space-y-3">
+        {/* Mobile / Tablet Compact Tight Accordion */}
+        <div className="lg:hidden divide-y divide-line border-y border-line">
           {FEATURED_SERVICES.map((svc, idx) => {
             const isOpen = mobileOpen === idx;
             return (
               <div
                 key={svc.slug}
-                className="border border-line rounded-card bg-ivory overflow-hidden"
+                className={`transition-colors ${isOpen ? 'bg-sage/30' : 'bg-white'}`}
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setMobileOpen(isOpen ? -1 : idx)}
-                  className="w-full px-5 py-4 flex items-center justify-between text-left bg-white min-h-[56px]"
+                  className="w-full px-2 py-2.5 flex items-center justify-between text-left min-h-[46px]"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-brand-red-dark tabular-nums">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={`text-[11px] font-bold tabular-nums w-5 shrink-0 ${
+                        isOpen ? 'text-brand-red-dark' : 'text-muted'
+                      }`}
+                    >
                       {svc.num}
                     </span>
-                    <span className="font-heading font-bold text-base text-brand-forest">
+                    <span
+                      className={`font-heading font-bold text-[15px] truncate ${
+                        isOpen ? 'text-brand-forest' : 'text-charcoal'
+                      }`}
+                    >
                       {svc.title}
                     </span>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-brand-secondary transition-transform ${
+                    className={`w-4 h-4 text-brand-secondary shrink-0 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -200,32 +208,34 @@ export function ServicesExplorer() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
+                      transition={{ duration: 0.22 }}
                       className="overflow-hidden"
                     >
-                      <div className="p-4 pt-3 space-y-4">
-                        <div className="rounded-lg overflow-hidden aspect-[16/10]">
+                      <div className="px-2 pb-4 pt-1 space-y-3">
+                        <div className="rounded-lg overflow-hidden h-[170px] sm:h-[220px] bg-brand-forest">
                           <img
                             src={svc.image}
                             alt={svc.title}
                             loading="lazy"
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover object-[center_20%]"
                           />
                         </div>
-                        <p className="text-sm text-muted leading-relaxed">{svc.shortDescription}</p>
-                        <ul className="space-y-2">
+                        <p className="text-[13.5px] text-muted leading-relaxed">
+                          {svc.shortDescription}
+                        </p>
+                        <ul className="space-y-1.5">
                           {svc.benefits.map((b) => (
-                            <li key={b} className="flex items-start gap-2 text-sm text-charcoal">
-                              <Check className="w-4 h-4 text-brand-secondary shrink-0 mt-0.5" />
+                            <li key={b} className="flex items-start gap-2 text-[13px] text-charcoal">
+                              <Check className="w-3.5 h-3.5 text-brand-secondary shrink-0 mt-0.5" />
                               <span>{b}</span>
                             </li>
                           ))}
                         </ul>
                         <Link
                           to={svc.customRoute || `/services/${svc.slug}`}
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-green"
+                          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-green pt-1"
                         >
-                          Explore {svc.title} <ArrowRight className="w-4 h-4" />
+                          Explore {svc.title} <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </motion.div>

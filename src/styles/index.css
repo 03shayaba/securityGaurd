@@ -117,9 +117,18 @@
   animation-play-state: paused;
 }
 
+/* Hide scrollbar on horizontal mobile filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Safe area bottom padding for mobile sticky action bar */
 .pb-safe-action {
-  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 1024px) {

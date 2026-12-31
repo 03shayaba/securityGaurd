@@ -10,7 +10,7 @@ export function FaqSection() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section className="py-20 lg:py-28 bg-white">
+    <section className="py-10 sm:py-14 lg:py-20 bg-white">
       <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Header + Quick Support Block */}
@@ -117,7 +117,7 @@ export function FaqSection() {
                           transition={{ duration: 0.25 }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-5 pl-[52px] sm:pl-[56px] pr-12 text-sm sm:text-[15px] text-muted leading-relaxed">
+                          <p className="pb-5 pl-4 sm:pl-[56px] pr-4 sm:pr-12 text-sm sm:text-[15px] text-muted leading-relaxed">
                             {item.a}
                           </p>
                         </motion.div>

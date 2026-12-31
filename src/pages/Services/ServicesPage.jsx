@@ -40,8 +40,8 @@ export default function ServicesPage() {
       />
 
       {/* Category Filter Bar */}
-      <div className="bg-white border-b border-line sticky top-[66px] z-30">
-        <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10 py-3.5 flex items-center gap-2 overflow-x-auto">
+      <div className="bg-white border-b border-line sticky top-[68px] z-30">
+        <div className="max-w-site mx-auto px-4 sm:px-8 lg:px-10 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setFilter('all')}

@@ -184,7 +184,7 @@ export default function GetQuotePage() {
           </div>
 
           {/* Step Card */}
-          <div className="bg-white border border-line rounded-panel p-6 sm:p-9 shadow-subtle">
+          <div className="bg-white border border-line rounded-panel p-5 sm:p-9 shadow-subtle">
             <AnimatePresence mode="wait">
               <motion.div
                 key={step}
@@ -486,7 +486,7 @@ export default function GetQuotePage() {
                       )}
                     </div>
 
-                    <div className="flex flex-wrap gap-3 pt-2">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
                       <a
                         href={mailtoHref}
                         className="inline-flex items-center justify-center gap-2 bg-brand-red-dark hover:bg-brand-red text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors min-h-[48px]"

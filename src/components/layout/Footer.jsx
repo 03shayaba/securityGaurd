@@ -13,45 +13,45 @@ export function Footer() {
     <>
       <footer className="bg-brand-forest text-sage/90 border-t border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 wing-pattern-dark pointer-events-none" aria-hidden="true" />
-        <div className="relative max-w-site mx-auto px-5 sm:px-8 lg:px-10 pt-16 pb-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+        <div className="relative max-w-site mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-8 lg:pt-16 lg:pb-10">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 lg:gap-8 pb-8 lg:pb-12 border-b border-white/10">
             {/* Brand Intro */}
-            <div className="lg:col-span-4 space-y-5">
-              <div className="inline-block bg-white px-4 py-3 rounded-card">
-                <BrandLogo compact />
+            <div className="col-span-2 lg:col-span-4 space-y-4">
+              <div className="inline-block bg-[#F6F7F1] px-3.5 py-2.5 rounded-card shadow-subtle">
+                <BrandLogo size="footer" />
               </div>
-              <p className="text-sm text-sage/80 leading-relaxed max-w-sm">
+              <p className="text-[13px] sm:text-sm text-sage/80 leading-relaxed max-w-sm">
                 NCR Guarding Solutions provides trained, background-verified security manpower and
                 facility management services across Delhi NCR, Jaipur and Agra since 2022.
               </p>
-              <div className="space-y-2.5 text-sm">
+              <div className="space-y-2 text-[13px] sm:text-sm">
                 {COMPANY.phones.map((ph) => (
                   <a
                     key={ph.href}
                     href={ph.href}
-                    className="flex items-center gap-2.5 text-white hover:text-sage transition-colors"
+                    className="flex items-center gap-2 text-white hover:text-sage transition-colors flex-wrap"
                   >
-                    <Phone className="w-4 h-4 text-brand-red shrink-0" />
-                    <span>{ph.display}</span>
-                    <span className="text-xs text-sage/60">({ph.label})</span>
+                    <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-red shrink-0" />
+                    <span className="font-medium">{ph.display}</span>
+                    <span className="text-[11px] sm:text-xs text-sage/60">({ph.label})</span>
                   </a>
                 ))}
                 <a
                   href={`mailto:${COMPANY.email}`}
-                  className="flex items-center gap-2.5 text-white hover:text-sage transition-colors"
+                  className="flex items-center gap-2 text-white hover:text-sage transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 text-brand-red shrink-0" />
+                  <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-red shrink-0" />
                   <span>{COMPANY.email}</span>
                 </a>
               </div>
             </div>
 
-            {/* Quick Links */}
-            <div className="lg:col-span-2">
-              <h3 className="text-white font-heading font-bold text-sm uppercase tracking-wider mb-4">
+            {/* Quick Links — side-by-side with Key Services on mobile */}
+            <div className="col-span-1 lg:col-span-2">
+              <h3 className="text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider mb-3">
                 Company
               </h3>
-              <ul className="space-y-2.5 text-sm">
+              <ul className="space-y-2 text-[13px] sm:text-sm">
                 {[
                   { to: '/about', label: 'About Us' },
                   { to: '/industries', label: 'Industries' },
@@ -70,20 +70,20 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Services */}
-            <div className="lg:col-span-3">
-              <h3 className="text-white font-heading font-bold text-sm uppercase tracking-wider mb-4">
+            {/* Services — side-by-side with Company on mobile */}
+            <div className="col-span-1 lg:col-span-3">
+              <h3 className="text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider mb-3">
                 Key Services
               </h3>
-              <ul className="space-y-2.5 text-sm">
+              <ul className="space-y-2 text-[13px] sm:text-sm">
                 {[
-                  { to: '/services/security-guarding', label: 'Uniformed Security Guards' },
+                  { to: '/services/security-guarding', label: 'Security Guards' },
                   { to: '/services/lady-guards', label: 'Lady Guards' },
-                  { to: '/housekeeping', label: 'Housekeeping Services' },
+                  { to: '/housekeeping', label: 'Housekeeping' },
                   { to: '/services/pantry-services', label: 'Pantry Services' },
                   { to: '/services/event-security', label: 'Event Security' },
                   { to: '/services/fire-safety', label: 'Fire Safety' },
-                  { to: '/services/facade-glass-cleaning', label: 'Facade & Glass Cleaning' },
+                  { to: '/services/facade-glass-cleaning', label: 'Facade Cleaning' },
                   { to: '/services', label: 'All Services →' },
                 ].map((item) => (
                   <li key={item.to}>
@@ -96,23 +96,23 @@ export function Footer() {
             </div>
 
             {/* Corporate Office & Branches */}
-            <div className="lg:col-span-3 space-y-5">
+            <div className="col-span-2 lg:col-span-3 space-y-5">
               <div>
-                <h3 className="text-white font-heading font-bold text-sm uppercase tracking-wider mb-3">
+                <h3 className="text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider mb-2.5">
                   Corporate Office
                 </h3>
                 <a
                   href={COMPANY.corporateOffice.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 text-sm text-sage/80 hover:text-white transition-colors leading-relaxed"
+                  className="flex items-start gap-2.5 text-[13px] sm:text-sm text-sage/80 hover:text-white transition-colors leading-relaxed"
                 >
                   <MapPin className="w-4 h-4 text-brand-red shrink-0 mt-0.5" />
                   <span>{COMPANY.corporateOffice.address}</span>
                 </a>
               </div>
               <div>
-                <h3 className="text-white font-heading font-bold text-sm uppercase tracking-wider mb-2.5">
+                <h3 className="text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider mb-2.5">
                   Branch Network
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
@@ -130,8 +130,21 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-sage/70">
-            <p>© {year} {COMPANY.name}. All rights reserved.</p>
+          <div className="pt-5 sm:pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-sage/70">
+            <div className="space-y-1">
+              <p>© {year} {COMPANY.name}. All rights reserved.</p>
+              <p>
+                Designed &amp; Developed by{' '}
+                <a
+                  href="https://bhoomitechzone.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:text-sage underline decoration-white/30 hover:decoration-white underline-offset-2 transition-colors font-medium"
+                >
+                  Bhoomi Techzone Pvt. Ltd.
+                </a>
+              </p>
+            </div>
             <div className="flex flex-wrap items-center gap-5">
               <button
                 type="button"

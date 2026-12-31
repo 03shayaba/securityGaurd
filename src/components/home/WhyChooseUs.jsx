@@ -19,7 +19,7 @@ export function WhyChooseUs() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section className="py-20 lg:py-28 bg-white border-b border-line">
+    <section className="py-10 sm:py-14 lg:py-20 bg-white border-b border-line">
       <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           {/* Left full-height editorial photo */}
@@ -47,7 +47,7 @@ export function WhyChooseUs() {
               <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
               Why Choose Us
             </p>
-            <h2 className="display-h2 text-brand-forest mb-8">
+            <h2 className="display-h2 text-brand-forest mb-5 lg:mb-8">
               Built Around Discipline,
               <br />
               Verification &amp; Support.
@@ -63,24 +63,24 @@ export function WhyChooseUs() {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                      className="w-full py-5 flex items-center justify-between gap-4 text-left group min-h-[60px]"
+                      className="w-full py-3 sm:py-4 lg:py-5 flex items-center justify-between gap-3 sm:gap-4 text-left group min-h-[48px] sm:min-h-[56px]"
                     >
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                         <span
-                          className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                          className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                             isOpen
                               ? 'bg-brand-green text-white'
                               : 'bg-sage text-brand-secondary group-hover:bg-brand-green/15'
                           }`}
                         >
-                          <Icon className="w-5 h-5" />
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                         </span>
-                        <span className="font-heading font-bold text-base sm:text-lg text-brand-forest">
+                        <span className="font-heading font-bold text-[15px] sm:text-lg text-brand-forest leading-snug">
                           {item.title}
                         </span>
                       </div>
                       <ChevronDown
-                        className={`w-5 h-5 text-muted shrink-0 transition-transform duration-200 ${
+                        className={`w-4 h-4 sm:w-5 sm:h-5 text-muted shrink-0 transition-transform duration-200 ${
                           isOpen ? 'rotate-180 text-brand-green' : ''
                         }`}
                       />
@@ -94,7 +94,7 @@ export function WhyChooseUs() {
                           transition={{ duration: 0.25 }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-5 pl-14 pr-6 text-sm sm:text-base text-muted leading-relaxed">
+                          <p className="pb-3.5 sm:pb-5 pl-11 sm:pl-14 pr-2 sm:pr-6 text-[13.5px] sm:text-base text-muted leading-relaxed">
                             {item.description}
                           </p>
                         </motion.div>

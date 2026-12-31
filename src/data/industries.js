@@ -19,7 +19,7 @@ export const INDUSTRIES = [
     tag: 'Plants & Warehouses',
     title: 'Manufacturing & Industries',
     image: IMAGES.industryManufacturing,
-    imagePosition: '60% 25%',
+    imagePosition: '50% 28%',
     span: 'sm:col-span-1 lg:col-span-1',
     description:
       'Gate control, material movement documentation, perimeter patrolling, fire safety drills and dependable industrial manpower supply.',
@@ -43,7 +43,7 @@ export const INDUSTRIES = [
     tag: 'Care Facilities',
     title: 'Hospitals & Healthcare',
     image: IMAGES.industryHealthcare,
-    imagePosition: '82% 25%',
+    imagePosition: '50% 24%',
     span: 'sm:col-span-1 lg:col-span-1',
     description:
       'Calm, empathetic security guards, lady guards, lift operators and sanitized housekeeping teams supporting patient care spaces.',
@@ -55,7 +55,7 @@ export const INDUSTRIES = [
     tag: 'Hotels & Lounges',
     title: 'Hotels & Hospitality',
     image: IMAGES.industryHospitality,
-    imagePosition: '42% 18%',
+    imagePosition: '50% 28%',
     span: 'sm:col-span-1 lg:col-span-1',
     description:
       'Well-groomed guarding, discreet executive support, facade cleaning and housekeeping aligned with guest hospitality standards.',
@@ -66,8 +66,8 @@ export const INDUSTRIES = [
     num: '06',
     tag: 'Retail Spaces',
     title: 'Shopping Malls',
-    image: IMAGES.serviceLadyGuard,
-    imagePosition: '50% 18%',
+    image: IMAGES.industryMalls,
+    imagePosition: '50% 22%',
     span: 'sm:col-span-1 lg:col-span-1',
     description:
       'High-footfall entry screening, floor patrolling, parking bay coordination and spotless atrium housekeeping.',
@@ -78,8 +78,8 @@ export const INDUSTRIES = [
     num: '07',
     tag: 'Campuses',
     title: 'Schools & Colleges',
-    image: IMAGES.aboutTeam,
-    imagePosition: '50% 22%',
+    image: IMAGES.industryEducation,
+    imagePosition: '50% 25%',
     span: 'sm:col-span-1 lg:col-span-1',
     description:
       'Safe campus perimeters, verified gate guards, lady guards and disciplined cleaning teams for educational campuses.',

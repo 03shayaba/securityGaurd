@@ -159,7 +159,7 @@ export default function CareersPage() {
 
             {/* Right Form */}
             <Reveal delay={0.08} className="lg:col-span-7">
-              <div className="bg-white border border-line rounded-panel p-6 sm:p-8 shadow-subtle">
+              <div className="bg-white border border-line rounded-panel p-5 sm:p-8 shadow-subtle">
                 <h2 className="font-heading font-bold text-2xl text-brand-forest">
                   Job Interest Form
                 </h2>

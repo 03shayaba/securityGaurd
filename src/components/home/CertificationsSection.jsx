@@ -9,9 +9,9 @@ export function CertificationsSection() {
   const [activeCert, setActiveCert] = useState(null);
 
   return (
-    <section className="py-20 lg:py-28 bg-white border-y border-line">
+    <section className="py-10 sm:py-14 lg:py-20 bg-white border-y border-line">
       <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-6 sm:mb-8 lg:mb-10">
           <div className="max-w-2xl">
             <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-3">
               <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
@@ -34,28 +34,30 @@ export function CertificationsSection() {
           </Link>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {CERTIFICATIONS.map((cert) => (
             <button
               key={cert.id}
               type="button"
               onClick={() => setActiveCert(cert)}
-              className="group text-left bg-ivory hover:bg-sage/70 border border-line rounded-card p-6 transition-all flex flex-col justify-between min-h-[156px]"
+              className="group text-left bg-ivory hover:bg-sage/70 border border-line rounded-card p-3.5 sm:p-6 transition-all flex flex-col justify-between min-h-[126px] sm:min-h-[156px]"
             >
-              <div className="flex items-start justify-between gap-3">
-                <span className="w-9 h-9 rounded-lg bg-white border border-line flex items-center justify-center text-brand-green group-hover:bg-brand-green group-hover:text-white transition-colors">
-                  <ShieldCheck className="w-4.5 h-4.5" />
+              <div className="flex items-start justify-between gap-2">
+                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white border border-line flex items-center justify-center text-brand-green group-hover:bg-brand-green group-hover:text-white transition-colors shrink-0">
+                  <ShieldCheck className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                 </span>
-                <FileText className="w-4 h-4 text-muted group-hover:text-brand-red-dark transition-colors" />
+                <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted group-hover:text-brand-red-dark transition-colors shrink-0" />
               </div>
-              <div className="mt-5">
-                <div className="text-[11px] uppercase tracking-wider text-muted font-semibold">
+              <div className="mt-3 sm:mt-5">
+                <div className="text-[9.5px] sm:text-[11px] uppercase tracking-wider text-muted font-semibold leading-snug">
                   {cert.category}
                 </div>
-                <div className="font-heading font-extrabold text-lg text-brand-forest mt-1">
+                <div className="font-heading font-extrabold text-[14px] sm:text-lg text-brand-forest mt-0.5 sm:mt-1 leading-tight">
                   {cert.code}
                 </div>
-                <div className="text-xs text-muted mt-1 line-clamp-1">{cert.title}</div>
+                <div className="text-[11px] sm:text-xs text-muted mt-1 leading-snug">
+                  {cert.title}
+                </div>
               </div>
             </button>
           ))}

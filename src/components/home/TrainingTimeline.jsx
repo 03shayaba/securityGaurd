@@ -14,9 +14,9 @@ export function TrainingTimeline() {
   const nextStep = () => setActiveStep((s) => Math.min(SELECTION_PROCESS.length - 1, s + 1));
 
   return (
-    <section className="py-20 lg:py-28 bg-sage/55 border-y border-line">
+    <section className="py-10 sm:py-14 lg:py-20 bg-sage/55 border-y border-line">
       <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-        <Reveal className="max-w-2xl mb-12 lg:mb-16">
+        <Reveal className="max-w-2xl mb-6 sm:mb-8 lg:mb-12">
           <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-3">
             <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
             Selection &amp; Training
@@ -128,17 +128,29 @@ export function TrainingTimeline() {
           </motion.div>
         </div>
 
-        {/* Mobile / Tablet Vertical Timeline */}
-        <div className="lg:hidden relative pl-6 border-l-2 border-brand-green/30 space-y-6 mb-12">
-          {SELECTION_PROCESS.map((item) => (
-            <div key={item.step} className="relative">
-              <span className="absolute -left-[33px] top-0.5 w-6 h-6 rounded-full bg-brand-forest text-white text-[10px] font-bold flex items-center justify-center">
-                {item.step}
-              </span>
-              <h3 className="font-heading font-bold text-base text-brand-forest">{item.title}</h3>
-              <p className="text-sm text-muted mt-1 leading-relaxed">{item.description}</p>
-            </div>
-          ))}
+        {/* Mobile / Tablet Vertical Timeline — flex-column rail, zero left clipping */}
+        <div className="lg:hidden mb-8">
+          {SELECTION_PROCESS.map((item, idx) => {
+            const isLast = idx === SELECTION_PROCESS.length - 1;
+            return (
+              <div key={item.step} className="flex gap-3.5">
+                <div className="flex flex-col items-center shrink-0">
+                  <span className="w-7 h-7 rounded-full bg-brand-forest text-white text-[11px] font-bold tabular-nums flex items-center justify-center shrink-0">
+                    {item.step}
+                  </span>
+                  {!isLast && <span className="w-0.5 flex-1 bg-brand-green/25 my-1" aria-hidden="true" />}
+                </div>
+                <div className={isLast ? 'pb-1' : 'pb-5'}>
+                  <h3 className="font-heading font-bold text-[15px] text-brand-forest leading-snug pt-0.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-[13.5px] text-muted mt-1 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Training Photo + Topics */}

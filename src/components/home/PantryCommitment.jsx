@@ -6,7 +6,7 @@ import { Reveal } from '@/components/common/Reveal';
 
 export function PantryCommitment() {
   return (
-    <section className="py-20 lg:py-28 bg-brand-forest text-white relative overflow-hidden">
+    <section className="py-11 sm:py-14 lg:py-20 bg-brand-forest text-white relative overflow-hidden">
       <div className="absolute inset-0 wing-pattern-dark pointer-events-none" aria-hidden="true" />
       {/* Large subtle outlined clock illustration */}
       <Clock
@@ -22,7 +22,7 @@ export function PantryCommitment() {
               <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
               Featured Service Commitment
             </p>
-            <div className="font-heading font-extrabold leading-[0.94] tracking-tight text-[clamp(3.5rem,8vw,6.25rem)] text-white">
+            <div className="font-heading font-extrabold leading-[0.95] tracking-tight text-[clamp(2.65rem,11vw,6.25rem)] text-white">
               30 <span className="text-brand-red">MINUTES</span>
             </div>
             <p className="mt-6 text-lg sm:text-xl text-sage/95 leading-relaxed max-w-2xl font-medium">
@@ -33,19 +33,19 @@ export function PantryCommitment() {
               Note: This 30-minute replacement guarantee applies specifically to our pantry
               services to keep boardroom and daily office hospitality uninterrupted.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3.5">
+            <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3.5">
               <Link
                 to="/services/pantry-services"
-                className="group inline-flex items-center gap-2 bg-white text-brand-forest hover:bg-sage font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors min-h-[48px]"
+                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-white text-brand-forest hover:bg-sage font-semibold text-[12.5px] sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3.5 rounded-lg transition-colors min-h-[42px] sm:min-h-[48px] whitespace-nowrap"
               >
-                Explore Pantry Services
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <span className="truncate">Explore Pantry</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/get-quote"
-                className="inline-flex items-center gap-2 border border-white/25 hover:bg-white/10 text-white font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors min-h-[48px]"
+                to="/get-quote?service=Pantry%20Services"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 border border-white/25 hover:bg-white/10 text-white font-semibold text-[12.5px] sm:text-sm px-3 sm:px-6 py-2.5 sm:py-3.5 rounded-lg transition-colors min-h-[42px] sm:min-h-[48px] whitespace-nowrap"
               >
-                Request Pantry Quote
+                Request Quote
               </Link>
             </div>
           </Reveal>

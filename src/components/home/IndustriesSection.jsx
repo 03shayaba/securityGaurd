@@ -9,11 +9,11 @@ export function IndustriesSection() {
   const [selected, setSelected] = useState(null);
 
   return (
-    <section className="py-20 lg:py-28 bg-ivory relative overflow-hidden">
+    <section className="py-10 sm:py-14 lg:py-20 bg-ivory relative overflow-hidden">
       <div className="absolute inset-0 wing-pattern-light opacity-50 pointer-events-none" aria-hidden="true" />
 
       <div className="relative max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-6 sm:mb-8 lg:mb-10">
           <div className="max-w-2xl">
             <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-3">
               <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
@@ -34,7 +34,7 @@ export function IndustriesSection() {
           </Link>
         </Reveal>
 
-        {/* Balanced 3-row Editorial Bento Grid (2+1+1 / 1+1+1+1 / 1+1+2 = 10 items, zero gaps) */}
+        {/* Balanced 3-row Editorial Card Grid — Pure unobstructed images, text below in card */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
           {INDUSTRIES.map((ind) => {
             const isWide = ind.span.includes('lg:col-span-2');
@@ -43,57 +43,45 @@ export function IndustriesSection() {
                 key={ind.id}
                 type="button"
                 onClick={() => setSelected(ind)}
-                className={`group relative rounded-panel overflow-hidden text-left border border-line/90 hover:border-brand-secondary bg-brand-forest shadow-subtle hover:shadow-elevated transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brand-green h-[250px] sm:h-[260px] lg:h-[285px] ${ind.span}`}
+                className={`group flex flex-col rounded-panel overflow-hidden text-left bg-white border border-line hover:border-brand-secondary shadow-subtle hover:shadow-elevated transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brand-green ${ind.span}`}
               >
-                <img
-                  src={ind.image}
-                  alt={ind.title}
-                  loading="lazy"
-                  style={{ objectPosition: ind.imagePosition || 'center center' }}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-
-                {/* Strong bottom directional dark forest scrim for crisp text legibility on every image */}
-                <div
-                  className="absolute inset-0 transition-opacity duration-300"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(6,43,25,0.22) 0%, rgba(6,43,25,0.18) 38%, rgba(6,43,25,0.78) 74%, rgba(6,43,25,0.94) 100%)',
-                  }}
-                />
-
-                {/* Subtle top index pill */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tabular-nums tracking-wider text-white bg-brand-forest/65 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand-red" aria-hidden="true" />
-                    {ind.num}
-                  </span>
-                  {ind.tag && (
-                    <span className="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-widest text-sage/95 bg-black/30 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                      {ind.tag}
-                    </span>
-                  )}
+                {/* Pure, clean image — zero text, zero badge, zero overlay */}
+                <div className="w-full h-[180px] sm:h-[195px] lg:h-[210px] overflow-hidden bg-sage/40 shrink-0">
+                  <img
+                    src={ind.image}
+                    alt={ind.title}
+                    loading="lazy"
+                    style={{ objectPosition: ind.imagePosition || 'center center' }}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
                 </div>
 
-                {/* Bottom Title & Arrow */}
-                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 flex items-end justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3
-                      className={`font-heading font-bold text-white leading-snug drop-shadow-sm ${
-                        isWide ? 'text-xl sm:text-2xl' : 'text-lg'
-                      }`}
-                    >
+                {/* Card Details Below Image */}
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2.5">
+                  <div>
+                    <div className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-wider text-muted">
+                      <span className="text-brand-red-dark font-bold tabular-nums">{ind.num}</span>
+                      {ind.tag && (
+                        <>
+                          <span className="text-line">·</span>
+                          <span className="truncate">{ind.tag}</span>
+                        </>
+                      )}
+                    </div>
+                    <h3 className="font-heading font-bold text-base sm:text-lg text-brand-forest group-hover:text-brand-green transition-colors leading-snug mt-1">
                       {ind.title}
                     </h3>
                     {isWide && (
-                      <p className="mt-1.5 text-xs sm:text-sm text-sage/85 line-clamp-2 max-w-md">
+                      <p className="mt-1.5 text-xs sm:text-sm text-muted line-clamp-2 max-w-xl leading-relaxed">
                         {ind.description}
                       </p>
                     )}
                   </div>
-                  <span className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shrink-0 transition-all duration-300 group-hover:bg-brand-red group-hover:border-brand-red group-hover:rotate-12">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
+
+                  <div className="pt-2 border-t border-line/70 flex items-center justify-between text-xs font-semibold text-brand-green group-hover:text-brand-red-dark transition-colors">
+                    <span>View details</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
                 </div>
               </button>
             );
