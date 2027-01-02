@@ -45,8 +45,8 @@ export function IndustriesSection() {
                 onClick={() => setSelected(ind)}
                 className={`group flex flex-col rounded-panel overflow-hidden text-left bg-white border border-line hover:border-brand-secondary shadow-subtle hover:shadow-elevated transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brand-green ${ind.span}`}
               >
-                {/* Pure, clean image — zero text, zero badge, zero overlay */}
-                <div className="w-full h-[180px] sm:h-[195px] lg:h-[210px] overflow-hidden bg-sage/40 shrink-0">
+                {/* Pure, clean image — full natural 4:3 on mobile so zero cropping */}
+                <div className="w-full aspect-[4/3] sm:aspect-auto sm:h-[195px] lg:h-[210px] overflow-hidden bg-sage/40 shrink-0">
                   <img
                     src={ind.image}
                     alt={ind.title}
@@ -109,7 +109,7 @@ export function IndustriesSection() {
               onClick={(e) => e.stopPropagation()}
               className="bg-white rounded-panel max-w-xl w-full overflow-hidden shadow-elevated max-h-[90vh] flex flex-col"
             >
-              <div className="relative h-52 sm:h-60 shrink-0 bg-brand-forest">
+              <div className="relative aspect-[4/3] sm:aspect-auto sm:h-64 shrink-0 bg-brand-forest">
                 <img
                   src={selected.image}
                   alt={selected.title}
