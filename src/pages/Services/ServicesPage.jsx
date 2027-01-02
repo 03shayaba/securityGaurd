@@ -71,7 +71,7 @@ export default function ServicesPage() {
       </div>
 
       {/* Grouped Services */}
-      <div className="py-16 lg:py-20 bg-ivory space-y-20">
+      <div className="py-7 sm:py-12 lg:py-16 bg-ivory space-y-10 sm:space-y-14 lg:space-y-16">
         {visibleCategories.map((cat) => {
           const Icon = CAT_ICONS[cat.id] || ShieldCheck;
           const items = ALL_SERVICES.filter((s) => s.category === cat.id);

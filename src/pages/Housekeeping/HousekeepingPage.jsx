@@ -78,7 +78,7 @@ export default function HousekeepingPage() {
         imageAlt="Commercial floor cleaning and housekeeping staff"
       />
 
-      <section className="py-10 sm:py-14 lg:py-20 bg-white border-b border-line">
+      <section className="py-7 sm:py-12 lg:py-16 bg-white border-b border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
             <Reveal className="lg:col-span-6">
@@ -116,7 +116,7 @@ export default function HousekeepingPage() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 lg:py-20 bg-ivory">
+      <section className="py-7 sm:py-12 lg:py-16 bg-ivory">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal className="max-w-2xl mb-6 sm:mb-10">
             <p className="eyebrow text-[11px] sm:text-xs text-brand-secondary mb-2">Scope of Work</p>
@@ -146,7 +146,7 @@ export default function HousekeepingPage() {
       </section>
 
       {/* Pantry Cross-Sell Note */}
-      <section className="py-14 bg-sage/60 border-y border-line">
+      <section className="py-7 sm:py-10 lg:py-14 bg-sage/60 border-y border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <Clock className="w-8 h-8 text-brand-red-dark shrink-0 mt-1" />

@@ -26,9 +26,9 @@ export default function TrainingPage() {
       />
 
       {/* Responsive Eligibility Comparison Table */}
-      <section className="py-20 bg-white border-b border-line">
+      <section className="py-6 sm:py-10 lg:py-16 bg-white border-b border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <Reveal className="max-w-2xl mb-12">
+          <Reveal className="max-w-2xl mb-6 sm:mb-8 lg:mb-10">
             <p className="eyebrow text-brand-secondary mb-3">Recruitment Standards</p>
             <h2 className="display-h2 text-brand-forest">Guard &amp; Supervisor Requirements.</h2>
             <p className="mt-3 text-base text-muted">
@@ -98,9 +98,9 @@ export default function TrainingPage() {
       </section>
 
       {/* 7-Step Process */}
-      <section className="py-20 bg-ivory">
+      <section className="py-6 sm:py-10 lg:py-16 bg-ivory">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <Reveal className="max-w-2xl mb-12">
+          <Reveal className="max-w-2xl mb-6 sm:mb-8 lg:mb-10">
             <p className="eyebrow text-brand-secondary mb-3">Deployment Workflow</p>
             <h2 className="display-h2 text-brand-forest">7-Step Selection &amp; Induction.</h2>
           </Reveal>
@@ -122,9 +122,9 @@ export default function TrainingPage() {
       </section>
 
       {/* Training Topics */}
-      <section className="py-20 bg-white border-t border-line">
+      <section className="py-6 sm:py-10 lg:py-16 bg-white border-t border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             <Reveal className="lg:col-span-5">
               <div className="rounded-panel overflow-hidden border border-line aspect-[4/3]">
                 <img

@@ -28,9 +28,9 @@ export default function AboutPage() {
       />
 
       {/* Overview & Leadership Facts */}
-      <section className="py-20 bg-white border-b border-line">
+      <section className="py-7 sm:py-12 lg:py-16 bg-white border-b border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
             <Reveal className="lg:col-span-7 space-y-5">
               <p className="eyebrow text-brand-secondary">Company Overview</p>
               <h2 className="display-h2 text-brand-forest">
@@ -96,7 +96,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission, Vision & Focus Area */}
-      <section className="py-14 lg:py-20 bg-ivory">
+      <section className="py-7 sm:py-12 lg:py-16 bg-ivory">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Reveal className="bg-brand-forest text-white rounded-panel p-7 sm:p-10">
@@ -130,7 +130,7 @@ export default function AboutPage() {
       </section>
 
       {/* Management Structure */}
-      <section className="py-10 sm:py-14 lg:py-16 bg-white border-t border-line">
+      <section className="py-7 sm:py-12 lg:py-16 bg-white border-t border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal className="max-w-2xl mb-6 sm:mb-8">
             <p className="eyebrow text-[10.5px] sm:text-xs text-brand-secondary flex items-center gap-2.5 mb-2">
@@ -206,9 +206,9 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="py-20 bg-white border-y border-line">
+      <section className="py-7 sm:py-12 lg:py-16 bg-white border-y border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <Reveal className="max-w-2xl mb-12">
+          <Reveal className="max-w-2xl mb-6 sm:mb-8 lg:mb-10">
             <p className="eyebrow text-brand-secondary mb-3">What Guides Us</p>
             <h2 className="display-h2 text-brand-forest">Our Core Values.</h2>
           </Reveal>
@@ -235,7 +235,7 @@ export default function AboutPage() {
       </section>
 
       {/* Training Approach & Coverage */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-sage/45 border-t border-line">
+      <section className="py-7 sm:py-12 lg:py-16 bg-sage/45 border-t border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             <Reveal className="lg:col-span-6">

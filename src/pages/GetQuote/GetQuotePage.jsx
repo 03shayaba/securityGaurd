@@ -133,7 +133,7 @@ export default function GetQuotePage() {
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Get a Quote' }]}
       />
 
-      <section className="py-14 lg:py-20 bg-ivory">
+      <section className="py-7 sm:py-10 lg:py-16 bg-ivory">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           {/* Progress Indicator */}
           <div className="mb-8">
