@@ -17,12 +17,17 @@ export function Footer() {
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 lg:gap-8 pb-8 lg:pb-12 border-b border-white/10">
             {/* Brand Intro */}
             <div className="col-span-2 lg:col-span-4 space-y-4">
-              <div className="inline-block bg-[#F6F7F1] px-3.5 py-2.5 rounded-card shadow-subtle">
-                <BrandLogo size="footer" />
+              <div className="flex items-start gap-3.5 sm:gap-4 lg:flex-col lg:gap-4">
+                <div className="inline-flex shrink-0 bg-[#F6F7F1] px-2 py-1.5 sm:px-3.5 sm:py-2.5 rounded-lg sm:rounded-card shadow-subtle">
+                  <BrandLogo size="footer" />
+                </div>
+                <p className="text-[12.5px] sm:text-sm text-sage/80 leading-relaxed max-w-sm">
+                  NCR Guarding Solutions provides trained, background-verified security manpower and
+                  facility management services across Delhi NCR, Jaipur and Agra since 2022.
+                </p>
               </div>
-              <p className="text-[13px] sm:text-sm text-sage/80 leading-relaxed max-w-sm">
-                NCR Guarding Solutions provides trained, background-verified security manpower and
-                facility management services across Delhi NCR, Jaipur and Agra since 2022.
+              <p className="text-xs font-mono text-sage/85 bg-white/[0.08] border border-white/10 inline-block px-2.5 py-1 rounded">
+                GSTIN: {COMPANY.gstin}
               </p>
               <div className="space-y-2 text-[13px] sm:text-sm">
                 {COMPANY.phones.map((ph) => (

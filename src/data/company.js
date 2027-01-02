@@ -1,10 +1,14 @@
 export const COMPANY = {
   name: 'NCR Guarding Solutions',
   shortName: 'NCR Guarding',
-  tagline: 'Security Manpower & Facility Management Services',
+  tagline: 'A Solution for Your Security & Facility Management',
+  constitution: 'Proprietorship',
   established: 2022,
+  commencementDate: '11/12/2022',
   proprietor: 'Ms. Pooja Bhadauria',
-  businessCategory: 'Security Manpower & Facility Management Enterprise (Udyam MSME Registered)',
+  gstin: '09CMJPB0552R2ZN',
+  udyam: 'UDYAM-UP-28-0205138',
+  businessCategory: 'Micro Enterprise (Udyam Registered) — Security & Facility Management',
   email: 'ncrguarding@gmail.com',
   website: 'https://www.ncrguarding.com',
   websiteDisplay: 'www.ncrguarding.com',
@@ -26,9 +30,22 @@ export const COMPANY = {
     { label: 'Udyam Registered Enterprise', sub: 'Statutory & ISO aligned' },
   ],
   mission:
-    'To provide disciplined, background-verified security manpower and reliable facility management services that safeguard people, premises and daily operations across every client site.',
+    'To help our clients create high economic value and set new standards of excellence in our services. Our detailed knowledge of client processes and expectations gives us an edge, and we endeavour to provide full-fledged security solutions through an expert team of professionals and modern technology.',
   vision:
-    'To be a trusted regional partner for corporate, industrial and institutional organizations seeking accountable guarding, housekeeping and workplace support services.',
+    'To provide clients with effective, efficient and cost-effective security solutions, while continuously adding value through innovative methods and improved skills of our team.',
+  focusArea:
+    'To grow into a major player in manpower, security guard and housekeeping services, with every decision guided by our core values and our promise of peace of mind.',
+  management: {
+    summary:
+      'Promoted and led by Proprietor Ms. Pooja Bhadauria, supported by a structured leadership team overseeing day-to-day operations, training, audits and client service.',
+    leadership: ['Proprietor (Ms. Pooja Bhadauria)', 'Managing Director', 'Director', 'Executive Director', 'Senior Advisor', 'General Manager'],
+    departments: [
+      'Operations (Field Officers, Tele Callers, Guards, Supervisors)',
+      'Recruitment & Training',
+      'Admin / Audit',
+      'Sales & Marketing',
+    ],
+  },
   values: [
     {
       title: 'Integrity & Verification',
@@ -100,8 +117,9 @@ export const SELECTION_PROCESS = [
 
 export const TRAINING_TOPICS = [
   {
-    title: 'First Aid',
-    description: 'Immediate basic response procedures and escalation steps during workplace medical incidents.',
+    title: 'First Aid & Ambulance Protocol',
+    description:
+      'Immediate basic first-aid response and emergency escalation procedures, including calling an ambulance on 102.',
   },
   {
     title: 'Emergency Response',
@@ -171,9 +189,9 @@ export const WHY_CHOOSE_US = [
   },
   {
     id: 'coverage',
-    title: 'Absence Coverage',
+    title: 'Absence Coverage & RAOPT',
     description:
-      'Coordinated backup support for planned and unplanned absences — including a guaranteed 30-minute substitute commitment specifically for pantry services.',
+      'Regular audits, unannounced visits by our Rapid Action Operations Team (RAOPT) and a guaranteed 30-minute substitute commitment specifically for pantry services in case of an unplanned absence.',
   },
   {
     id: 'statutory',

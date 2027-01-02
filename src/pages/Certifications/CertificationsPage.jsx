@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, ArrowRight, FileText } from 'lucide-react';
+import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
 import { PageHero } from '@/components/common/PageHero';
 import { Reveal } from '@/components/common/Reveal';
@@ -32,26 +32,22 @@ export default function CertificationsPage() {
             {CERTIFICATIONS.map((cert) => (
               <Reveal
                 key={cert.id}
-                className="bg-white border border-line rounded-panel p-7 flex flex-col justify-between"
+                className="bg-white border border-line rounded-panel p-5 sm:p-7 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="w-11 h-11 rounded-xl bg-sage text-brand-green flex items-center justify-center">
-                      <ShieldCheck className="w-5.5 h-5.5" />
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-sage text-brand-green flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-5 h-5" />
                     </span>
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-muted bg-ivory px-3 py-1 rounded-full border border-line">
+                    <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-muted bg-ivory px-2.5 sm:px-3 py-1 rounded-full border border-line whitespace-nowrap">
                       {cert.category}
                     </span>
                   </div>
-                  <h2 className="font-heading font-extrabold text-2xl text-brand-forest mt-5">
+                  <h2 className="font-heading font-extrabold text-xl sm:text-2xl text-brand-forest mt-4 sm:mt-5">
                     {cert.code}
                   </h2>
                   <p className="font-medium text-charcoal mt-1">{cert.title}</p>
                   <p className="text-sm text-muted leading-relaxed mt-3">{cert.description}</p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-line flex items-center gap-2 text-xs text-muted">
-                  <FileText className="w-4 h-4 text-brand-secondary shrink-0" />
-                  <span>Original document shared directly on vendor onboarding request.</span>
                 </div>
               </Reveal>
             ))}
@@ -69,7 +65,7 @@ export default function CertificationsPage() {
             </div>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-brand-forest hover:bg-brand-green text-white text-sm font-semibold px-5 py-3 rounded-lg shrink-0"
+              className="inline-flex items-center gap-2 bg-brand-forest hover:bg-brand-green text-white text-sm font-semibold px-5 py-3 rounded-lg shrink-0 transition-colors"
             >
               Contact Corporate Desk <ArrowRight className="w-4 h-4" />
             </Link>

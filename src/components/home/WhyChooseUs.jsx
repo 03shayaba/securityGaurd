@@ -22,19 +22,22 @@ export function WhyChooseUs() {
     <section className="py-10 sm:py-14 lg:py-20 bg-white border-b border-line">
       <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-          {/* Left full-height editorial photo */}
+          {/* Left clean unobstructed photo + caption bar below */}
           <Reveal className="lg:col-span-5">
-            <div className="relative h-full min-h-[360px] lg:min-h-[540px] rounded-panel overflow-hidden border border-line bg-brand-forest">
-              <img
-                src={IMAGES.supervisorInspection}
-                alt="Professional Indian security supervisor overseeing operations at a business park"
-                loading="lazy"
-                className="w-full h-full object-cover object-[70%_20%]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-forest/85 via-brand-forest/15 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <p className="eyebrow text-sage/85 mb-1">Field Accountability</p>
-                <p className="font-heading font-bold text-xl leading-snug">
+            <div className="h-full rounded-panel overflow-hidden border border-line bg-brand-forest flex flex-col">
+              <div className="flex-1 min-h-[260px] lg:min-h-[420px] overflow-hidden">
+                <img
+                  src={IMAGES.supervisorInspection}
+                  alt="Professional Indian security supervisor overseeing operations at a business park"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-[center_20%]"
+                />
+              </div>
+              <div className="p-5 sm:p-6 bg-brand-forest text-white">
+                <p className="eyebrow text-[10.5px] sm:text-xs text-sage/85 mb-1">
+                  Field Accountability
+                </p>
+                <p className="font-heading font-bold text-base sm:text-lg leading-snug">
                   Consistent supervision backed by seven local branch desks.
                 </p>
               </div>

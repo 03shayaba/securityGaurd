@@ -51,25 +51,22 @@ export default function ServicesPage() {
                 : 'bg-ivory text-charcoal hover:bg-sage border border-line'
             }`}
           >
-            All Services ({ALL_SERVICES.length})
+            All Services
           </button>
-          {SERVICE_CATEGORIES.map((cat) => {
-            const count = ALL_SERVICES.filter((s) => s.category === cat.id).length;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setFilter(cat.id)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors min-h-[40px] ${
-                  filter === cat.id
-                    ? 'bg-brand-forest text-white'
-                    : 'bg-ivory text-charcoal hover:bg-sage border border-line'
-                }`}
-              >
-                {cat.title} ({count})
-              </button>
-            );
-          })}
+          {SERVICE_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setFilter(cat.id)}
+              className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors min-h-[40px] ${
+                filter === cat.id
+                  ? 'bg-brand-forest text-white'
+                  : 'bg-ivory text-charcoal hover:bg-sage border border-line'
+              }`}
+            >
+              {cat.title}
+            </button>
+          ))}
         </div>
       </div>
 

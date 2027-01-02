@@ -63,8 +63,18 @@ export default function AboutPage() {
                     <dd className="font-semibold text-charcoal text-right">{COMPANY.established}</dd>
                   </div>
                   <div className="flex justify-between gap-4 border-b border-line pb-3">
+                    <dt className="text-muted">Constitution</dt>
+                    <dd className="font-semibold text-charcoal text-right">{COMPANY.constitution}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-line pb-3">
                     <dt className="text-muted">Proprietor</dt>
                     <dd className="font-semibold text-charcoal text-right">{COMPANY.proprietor}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-line pb-3">
+                    <dt className="text-muted">GSTIN</dt>
+                    <dd className="font-mono font-semibold text-brand-green text-right">
+                      {COMPANY.gstin}
+                    </dd>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 border-b border-line pb-3">
                     <dt className="text-muted">Business Category</dt>
@@ -85,26 +95,111 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="py-20 bg-ivory">
-        <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
+      {/* Mission, Vision & Focus Area */}
+      <section className="py-14 lg:py-20 bg-ivory">
+        <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Reveal className="bg-brand-forest text-white rounded-panel p-8 sm:p-10">
-              <Target className="w-8 h-8 text-brand-red mb-5" />
+            <Reveal className="bg-brand-forest text-white rounded-panel p-7 sm:p-10">
+              <Target className="w-8 h-8 text-brand-red mb-4" />
               <p className="eyebrow text-sage/80 mb-2">Our Mission</p>
-              <h3 className="font-heading font-bold text-2xl text-white mb-4">
+              <h3 className="font-heading font-bold text-2xl text-white mb-3">
                 Dependable protection &amp; workplace upkeep.
               </h3>
-              <p className="text-base text-sage/85 leading-relaxed">{COMPANY.mission}</p>
+              <p className="text-sm sm:text-base text-sage/85 leading-relaxed">{COMPANY.mission}</p>
             </Reveal>
 
-            <Reveal delay={0.1} className="bg-white border border-line rounded-panel p-8 sm:p-10">
-              <Eye className="w-8 h-8 text-brand-green mb-5" />
+            <Reveal delay={0.1} className="bg-white border border-line rounded-panel p-7 sm:p-10">
+              <Eye className="w-8 h-8 text-brand-green mb-4" />
               <p className="eyebrow text-brand-secondary mb-2">Our Vision</p>
-              <h3 className="font-heading font-bold text-2xl text-brand-forest mb-4">
-                Trusted regional partner across North India.
+              <h3 className="font-heading font-bold text-2xl text-brand-forest mb-3">
+                Effective, efficient &amp; cost-effective solutions.
               </h3>
-              <p className="text-base text-muted leading-relaxed">{COMPANY.vision}</p>
+              <p className="text-sm sm:text-base text-muted leading-relaxed">{COMPANY.vision}</p>
+            </Reveal>
+          </div>
+
+          <Reveal className="bg-sage/60 border border-line rounded-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="max-w-3xl">
+              <p className="eyebrow text-brand-secondary mb-1.5">Focus Area</p>
+              <p className="text-sm sm:text-base text-charcoal leading-relaxed">
+                {COMPANY.focusArea}
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Management Structure */}
+      <section className="py-10 sm:py-14 lg:py-16 bg-white border-t border-line">
+        <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
+          <Reveal className="max-w-2xl mb-6 sm:mb-8">
+            <p className="eyebrow text-[10.5px] sm:text-xs text-brand-secondary flex items-center gap-2.5 mb-2">
+              <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
+              Organization
+            </p>
+            <h2 className="display-h2 text-brand-forest">Management Structure.</h2>
+            <p className="mt-3 text-[14px] sm:text-base text-muted leading-relaxed">
+              {COMPANY.management.summary}
+            </p>
+          </Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-start">
+            <Reveal className="rounded-xl overflow-hidden border border-line bg-white shadow-subtle">
+              <div className="bg-brand-forest text-white px-4 sm:px-5 py-3.5">
+                <h3 className="font-heading font-bold text-[15px] sm:text-base">
+                  Leadership Team
+                </h3>
+              </div>
+              <ul className="divide-y divide-line">
+                {COMPANY.management.leadership.map((role, idx) => (
+                  <li
+                    key={role}
+                    className="px-4 sm:px-5 py-3 flex items-center gap-3 text-[14px] sm:text-[15px]"
+                  >
+                    <span
+                      className={`w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold tabular-nums shrink-0 ${
+                        idx === 0
+                          ? 'bg-brand-red-dark text-white'
+                          : 'bg-sage text-brand-green'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span
+                      className={
+                        idx === 0
+                          ? 'font-heading font-bold text-brand-forest'
+                          : 'font-medium text-charcoal'
+                      }
+                    >
+                      {role}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal
+              delay={0.08}
+              className="rounded-xl overflow-hidden border border-line bg-white shadow-subtle"
+            >
+              <div className="bg-brand-forest text-white px-4 sm:px-5 py-3.5">
+                <h3 className="font-heading font-bold text-[15px] sm:text-base">
+                  Operational Departments
+                </h3>
+              </div>
+              <ul className="divide-y divide-line">
+                {COMPANY.management.departments.map((dept) => (
+                  <li
+                    key={dept}
+                    className="px-4 sm:px-5 py-3 flex items-center gap-3 text-[14px] sm:text-[15px] text-charcoal"
+                  >
+                    <span className="w-7 h-7 rounded-md bg-sage text-brand-green flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4" />
+                    </span>
+                    <span className="leading-snug">{dept}</span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
         </div>
@@ -140,11 +235,11 @@ export default function AboutPage() {
       </section>
 
       {/* Training Approach & Coverage */}
-      <section className="py-20 bg-sage/45">
+      <section className="py-12 sm:py-16 lg:py-20 bg-sage/45 border-t border-line">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             <Reveal className="lg:col-span-6">
-              <div className="rounded-panel overflow-hidden border border-line aspect-[4/3]">
+              <div className="rounded-panel overflow-hidden border border-line shadow-subtle bg-white aspect-[4/3]">
                 <img
                   src={IMAGES.trainingSession}
                   alt="Security training session"
@@ -153,39 +248,56 @@ export default function AboutPage() {
                 />
               </div>
             </Reveal>
-            <Reveal delay={0.1} className="lg:col-span-6 space-y-5">
-              <p className="eyebrow text-brand-secondary">Training &amp; Reach</p>
-              <h2 className="display-h2 text-brand-forest">
-                Prepared before deployment. Supported locally.
-              </h2>
-              <p className="text-base text-muted leading-relaxed">
-                Personnel complete practical orientation covering first aid, emergency response,
-                fire procedures, lift-operating security and critical situation handling, reinforced
-                by periodic refresher and supervisor training.
+
+            <Reveal delay={0.08} className="lg:col-span-6">
+              <p className="eyebrow text-[10.5px] sm:text-xs text-brand-secondary flex items-center gap-2.5 mb-2.5">
+                <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
+                Training &amp; Reach
               </p>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {BRANCHES.map((b) => (
-                  <span
-                    key={b.id}
-                    className="inline-flex items-center gap-1.5 bg-white border border-line px-3 py-1.5 rounded-full text-xs font-medium text-brand-forest"
-                  >
-                    <MapPin className="w-3.5 h-3.5 text-brand-red-dark" />
-                    {b.city}
-                  </span>
-                ))}
+              <h2 className="display-h2 text-brand-forest">
+                Prepared Before Deployment.
+                <br className="hidden sm:block" /> Supported Locally.
+              </h2>
+              <p className="mt-4 text-[14.5px] sm:text-base text-muted leading-relaxed">
+                Personnel complete practical orientation covering first aid (including ambulance
+                protocol on 102), emergency response, fire procedures, lift-operating security and
+                critical situation handling — reinforced by periodic refresher and supervisor
+                training.
+              </p>
+
+              {/* Clean interactive regional branch links */}
+              <div className="mt-6 pt-5 border-t border-line">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-charcoal mb-3 flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-brand-red-dark" />
+                  <span>7 Active Branch Locations</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {BRANCHES.map((b) => (
+                    <Link
+                      key={b.id}
+                      to={`/branches?branch=${b.id}`}
+                      className="inline-flex items-center gap-1.5 bg-white hover:bg-brand-forest hover:text-white border border-line hover:border-brand-forest px-3 py-1.5 rounded-md text-xs font-semibold text-brand-forest transition-colors"
+                    >
+                      {b.city}
+                    </Link>
+                  ))}
+                </div>
               </div>
-              <div className="pt-3 flex flex-wrap gap-3">
+
+              <div className="mt-7 grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
                 <Link
                   to="/training"
-                  className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-forest text-white text-sm font-semibold px-5 py-3 rounded-lg"
+                  className="inline-flex items-center justify-center gap-2 bg-brand-forest hover:bg-brand-green text-white text-[13px] sm:text-sm font-semibold px-4 sm:px-5 py-3 rounded-lg transition-colors min-h-[44px] whitespace-nowrap"
                 >
-                  <ShieldCheck className="w-4 h-4" /> Selection &amp; Training
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>Training Process</span>
                 </Link>
                 <Link
                   to="/branches"
-                  className="inline-flex items-center gap-2 border border-brand-forest text-brand-forest hover:bg-white text-sm font-semibold px-5 py-3 rounded-lg"
+                  className="inline-flex items-center justify-center gap-2 border border-brand-forest bg-white hover:bg-sage text-brand-forest text-[13px] sm:text-sm font-semibold px-4 sm:px-5 py-3 rounded-lg transition-colors min-h-[44px] whitespace-nowrap"
                 >
-                  View Branch Network <ArrowRight className="w-4 h-4" />
+                  <span>Branch Network</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </div>
             </Reveal>

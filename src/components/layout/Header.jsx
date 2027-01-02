@@ -29,6 +29,7 @@ export function Header() {
   const [activeMegaCat, setActiveMegaCat] = useState('security');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileServiceCat, setMobileServiceCat] = useState(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
   const megaRef = useRef(null);
@@ -454,34 +455,57 @@ export function Header() {
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="overflow-hidden pb-3 pl-2 space-y-3"
+                      className="overflow-hidden pl-2"
                     >
                       <Link
                         to="/services"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-sage hover:text-white"
+                        className="flex items-center gap-1.5 py-3 text-xs font-semibold text-sage hover:text-white border-t border-white/10"
                       >
                         All Services Overview <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                      {SERVICE_CATEGORIES.map((cat) => (
-                        <div key={cat.id} className="space-y-1">
-                          <div className="text-[10px] uppercase tracking-[0.14em] text-sage/70 font-semibold">
-                            {cat.title}
-                          </div>
-                          <div className="grid grid-cols-1 gap-0.5 pl-2">
-                            {ALL_SERVICES.filter((s) => s.category === cat.id)
-                              .slice(0, 5)
-                              .map((svc) => (
-                                <Link
-                                  key={svc.slug}
-                                  to={svc.customRoute || `/services/${svc.slug}`}
-                                  className="py-1 text-sm text-white/85 hover:text-white"
+                      {SERVICE_CATEGORIES.map((cat) => {
+                        const isCatOpen = mobileServiceCat === cat.id;
+                        return (
+                          <div key={cat.id} className="border-t border-white/10">
+                            <button
+                              type="button"
+                              aria-expanded={isCatOpen}
+                              onClick={() => setMobileServiceCat(isCatOpen ? null : cat.id)}
+                              className="w-full py-3 flex items-center justify-between text-left text-[13px] font-semibold text-sage/95 hover:text-white"
+                            >
+                              <span>{cat.title}</span>
+                              <ChevronDown
+                                className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                                  isCatOpen ? 'rotate-180 text-brand-red' : 'text-sage/70'
+                                }`}
+                              />
+                            </button>
+                            <AnimatePresence initial={false}>
+                              {isCatOpen && (
+                                <motion.div
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: 'auto', opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{ duration: 0.18 }}
+                                  className="overflow-hidden"
                                 >
-                                  {svc.title}
-                                </Link>
-                              ))}
+                                  <div className="grid grid-cols-1 gap-0.5 pl-3 pb-3">
+                                    {ALL_SERVICES.filter((s) => s.category === cat.id).map((svc) => (
+                                      <Link
+                                        key={svc.slug}
+                                        to={svc.customRoute || `/services/${svc.slug}`}
+                                        className="py-1.5 text-[13px] text-white/85 hover:text-white"
+                                      >
+                                        {svc.title}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </motion.div>
                   )}
                 </AnimatePresence>

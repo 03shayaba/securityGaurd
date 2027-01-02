@@ -92,9 +92,74 @@ export function HeroSection() {
 
   return (
     <section className="relative bg-brand-forest text-white overflow-hidden">
-      {/* Main Hero Canvas */}
-      <div className="relative md:min-h-[660px] lg:min-h-[700px] flex flex-col md:flex-row md:items-center">
-        {/* Desktop Full-Bleed Background Image */}
+      {/* MOBILE (< md): Full-bleed portrait hero with bottom gradient matching reference */}
+      <div
+        className="md:hidden relative h-[500px] sm:h-[560px] w-full overflow-hidden bg-brand-forest"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={`mob-${slide.index}`}
+            src={slide.image}
+            alt={slide.imageAlt}
+            initial={{ opacity: 0.3 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0.3 }}
+            transition={{ duration: 0.45 }}
+            fetchPriority={active === 0 ? 'high' : 'auto'}
+            className="absolute inset-0 w-full h-full object-cover object-[70%_12%]"
+          />
+        </AnimatePresence>
+
+        {/* Smooth bottom dark forest-green scrim — keeps upper photo & face 100% clear */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(6,43,25,0) 0%, rgba(6,43,25,0) 44%, rgba(6,43,25,0.68) 64%, rgba(6,43,25,0.95) 82%, rgba(6,43,25,1) 100%)',
+          }}
+        />
+
+        <div className="relative h-full flex flex-col justify-end px-5 sm:px-8 pb-6 sm:pb-8">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`mob-copy-${slide.index}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.3 }}
+            >
+              <h1 className="font-heading font-extrabold text-white text-[1.95rem] sm:text-4xl leading-[1.08] tracking-[-0.025em]">
+                {slide.headingTop} {slide.headingMid}{' '}
+                <span className="text-brand-red">{slide.headingAccent}</span>
+              </h1>
+              <p className="mt-2.5 text-[14px] sm:text-base text-sage/90 leading-snug max-w-md">
+                {slide.description}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                <Link
+                  to={slide.ctaPrimary.to}
+                  className="group inline-flex items-center justify-center gap-1.5 bg-brand-red-dark hover:bg-brand-red text-white font-semibold text-[13px] sm:text-sm px-4 py-2.5 rounded-md transition-colors min-h-[42px] whitespace-nowrap"
+                >
+                  {slide.ctaPrimary.label}
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  to={slide.ctaSecondary.to}
+                  className="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-semibold text-white border-b border-white/40 hover:border-white pb-0.5 transition-colors whitespace-nowrap"
+                >
+                  {slide.ctaSecondary.label}
+                  <ArrowRight className="w-3.5 h-3.5 text-brand-red" />
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* DESKTOP (>= md): Cinematic full-bleed left-copy / right-vivid-photo hero */}
+      <div className="hidden md:flex relative min-h-[660px] lg:min-h-[700px] items-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={`bg-${slide.index}`}
@@ -102,7 +167,7 @@ export function HeroSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0.25 }}
             transition={{ duration: 0.55, ease: 'easeInOut' }}
-            className="hidden md:block absolute inset-0"
+            className="absolute inset-0"
           >
             <img
               src={slide.image}
@@ -111,38 +176,17 @@ export function HeroSection() {
               className="w-full h-full object-cover object-[70%_18%]"
             />
             <div
-              className="absolute inset-0"
+              className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'linear-gradient(96deg, rgba(6,43,25,0.95) 0%, rgba(6,43,25,0.88) 38%, rgba(6,43,25,0.46) 66%, rgba(6,43,25,0.16) 100%)',
+                  'linear-gradient(90deg, rgba(6,43,25,0.90) 0%, rgba(6,43,25,0.72) 28%, rgba(6,43,25,0.22) 50%, rgba(6,43,25,0) 64%)',
               }}
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Mobile Full-Width Edge-to-Edge Auto & Swipe Hero Photograph (no dots, no arrows) */}
-        <div
-          className="md:hidden relative h-[210px] sm:h-[260px] w-full overflow-hidden bg-black/20 shrink-0"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={`mob-${slide.index}`}
-              src={slide.image}
-              alt={slide.imageAlt}
-              initial={{ opacity: 0.35 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0.35 }}
-              transition={{ duration: 0.35 }}
-              fetchPriority={active === 0 ? 'high' : 'auto'}
-              className="w-full h-full object-cover object-[68%_18%]"
-            />
-          </AnimatePresence>
-        </div>
-
         {/* Content Container */}
-        <div className="relative w-full max-w-site mx-auto px-4 sm:px-8 lg:px-10 pt-5 pb-6 md:pt-16 md:pb-16 lg:py-20">
+        <div className="relative w-full max-w-site mx-auto px-8 lg:px-10 py-16 lg:py-20">
           <div className="max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div
@@ -152,25 +196,25 @@ export function HeroSection() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-sage/75 mb-2.5 md:mb-5">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.18em] text-sage/75 mb-5">
                   {slide.eyebrow}
                 </p>
 
-                <h1 className="font-heading font-extrabold text-white text-[2rem] leading-[1.06] tracking-[-0.03em] sm:text-4xl md:text-[3.5rem] lg:text-[4.6rem] md:leading-[1.03]">
+                <h1 className="font-heading font-extrabold text-white text-[3.5rem] lg:text-[4.6rem] leading-[1.03] tracking-[-0.03em]">
                   {slide.headingTop}{' '}
-                  <span className="md:block">{slide.headingMid}</span>{' '}
+                  <span className="block">{slide.headingMid}</span>{' '}
                   <span className="text-brand-red">{slide.headingAccent}</span>
                 </h1>
 
-                <p className="mt-3 md:mt-6 text-[13.5px] sm:text-base md:text-lg lg:text-[1.15rem] text-sage/90 leading-relaxed max-w-xl">
+                <p className="mt-6 text-lg lg:text-[1.15rem] text-sage/90 leading-relaxed max-w-xl">
                   {slide.description}
                 </p>
 
-                {/* Primary Button + Clean Editorial Text Link (not two chunky boxes) */}
-                <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {/* Primary Button + Clean Editorial Text Link */}
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <Link
                     to={slide.ctaPrimary.to}
-                    className="group inline-flex items-center justify-center gap-2 bg-brand-red-dark hover:bg-brand-red text-white font-semibold text-sm md:text-[15px] px-5 md:px-6 py-3 md:py-3.5 rounded-md transition-colors min-h-[44px]"
+                    className="group inline-flex items-center justify-center gap-2 bg-brand-red-dark hover:bg-brand-red text-white font-semibold text-[15px] px-6 py-3.5 rounded-md transition-colors min-h-[44px]"
                   >
                     {slide.ctaPrimary.label}
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -185,7 +229,7 @@ export function HeroSection() {
                 </div>
 
                 {/* Desktop quick-call line */}
-                <div className="hidden md:flex mt-6 items-center gap-4 text-sm text-sage/80">
+                <div className="flex mt-6 items-center gap-4 text-sm text-sage/80">
                   <a
                     href={COMPANY.phones[0].href}
                     className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium"
@@ -201,7 +245,6 @@ export function HeroSection() {
               </motion.div>
             </AnimatePresence>
           </div>
-
         </div>
       </div>
 

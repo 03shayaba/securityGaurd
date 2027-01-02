@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, FileText, X, ArrowRight } from 'lucide-react';
+import { X, ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CERTIFICATIONS } from '@/data/certifications';
 import { Reveal } from '@/components/common/Reveal';
@@ -13,16 +13,16 @@ export function CertificationsSection() {
       <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-6 sm:mb-8 lg:mb-10">
           <div className="max-w-2xl">
-            <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-3">
+            <p className="eyebrow text-[10.5px] sm:text-xs text-brand-secondary flex items-center gap-2.5 mb-2.5">
               <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
               Compliance &amp; Standards
             </p>
             <h2 className="display-h2 text-brand-forest">
               Certifications &amp; Statutory Registrations.
             </h2>
-            <p className="mt-4 text-base text-muted">
-              Select any registration below to review its scope. Original certificate copies are
-              shared directly upon formal vendor onboarding request.
+            <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+              Verified statutory registrations and ISO management standards. Click any entry to view
+              its scope.
             </p>
           </div>
           <Link
@@ -34,33 +34,68 @@ export function CertificationsSection() {
           </Link>
         </Reveal>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-          {CERTIFICATIONS.map((cert) => (
-            <button
-              key={cert.id}
-              type="button"
-              onClick={() => setActiveCert(cert)}
-              className="group text-left bg-ivory hover:bg-sage/70 border border-line rounded-card p-3.5 sm:p-6 transition-all flex flex-col justify-between min-h-[126px] sm:min-h-[156px]"
+        {/* Unified Architectural Hairline Ledger Grid (zero repetitive floating cards) */}
+        <div className="rounded-panel border border-line overflow-hidden bg-white shadow-subtle">
+          <div className="grid grid-cols-2 lg:grid-cols-3 bg-line gap-px">
+            {CERTIFICATIONS.map((cert, idx) => {
+              const num = String(idx + 1).padStart(2, '0');
+              const isIso = cert.category === 'ISO Standard';
+              const isLast = idx === CERTIFICATIONS.length - 1;
+              return (
+                <button
+                  key={cert.id}
+                  type="button"
+                  onClick={() => setActiveCert(cert)}
+                  className={`group relative text-left bg-white hover:bg-ivory p-4 sm:p-6 transition-colors flex flex-col justify-between min-h-[148px] sm:min-h-[168px] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-green ${
+                    isLast ? 'col-span-2 lg:col-span-1' : ''
+                  }`}
+                >
+                  {/* Top subtle emerald accent bar on hover */}
+                  <span
+                    className="absolute inset-x-0 top-0 h-[3px] bg-brand-green scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                    aria-hidden="true"
+                  />
+
+                  <div className="flex items-start justify-between gap-2">
+                    <span
+                      className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm ${
+                        isIso
+                          ? 'bg-brand-forest text-white'
+                          : 'bg-sage text-brand-green'
+                      }`}
+                    >
+                      {isIso ? 'ISO' : num}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-muted/70 group-hover:text-brand-red-dark group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                  </div>
+
+                  <div className="mt-4">
+                    <div className="font-heading font-extrabold text-[15px] sm:text-xl text-brand-forest leading-tight tracking-tight">
+                      {cert.code}
+                    </div>
+                    <div className="text-[11px] sm:text-[13px] text-muted mt-1 leading-snug">
+                      {cert.title}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Connected dark forest-green verification strip */}
+          <div className="bg-brand-forest text-white px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-sage/90">
+              <ShieldCheck className="w-4 h-4 text-brand-red shrink-0" />
+              <span>Original certificate copies available for verification on request.</span>
+            </div>
+            <Link
+              to="/contact"
+              className="group inline-flex items-center justify-center gap-2 bg-white text-brand-forest hover:bg-sage text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-colors shrink-0 min-h-[38px]"
             >
-              <div className="flex items-start justify-between gap-2">
-                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white border border-line flex items-center justify-center text-brand-green group-hover:bg-brand-green group-hover:text-white transition-colors shrink-0">
-                  <ShieldCheck className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-                </span>
-                <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted group-hover:text-brand-red-dark transition-colors shrink-0" />
-              </div>
-              <div className="mt-3 sm:mt-5">
-                <div className="text-[9.5px] sm:text-[11px] uppercase tracking-wider text-muted font-semibold leading-snug">
-                  {cert.category}
-                </div>
-                <div className="font-heading font-extrabold text-[14px] sm:text-lg text-brand-forest mt-0.5 sm:mt-1 leading-tight">
-                  {cert.code}
-                </div>
-                <div className="text-[11px] sm:text-xs text-muted mt-1 leading-snug">
-                  {cert.title}
-                </div>
-              </div>
-            </button>
-          ))}
+              Request Documents
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
         </div>
       </div>
 

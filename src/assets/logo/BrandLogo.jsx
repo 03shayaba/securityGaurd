@@ -8,7 +8,7 @@ import logoImg from '@/assets/logo/ncr-logo.jpeg';
 export function BrandLogo({ className = '', compact = false, onLight = true, size = 'header' }) {
   const heightClass =
     size === 'footer'
-      ? 'h-16 sm:h-[72px]'
+      ? 'h-12 sm:h-[72px]'
       : size === 'drawer'
       ? 'h-12'
       : compact

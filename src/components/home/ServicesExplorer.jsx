@@ -15,7 +15,7 @@ export function ServicesExplorer() {
       <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-7 lg:mb-16">
           <div className="max-w-2xl">
-            <p className="eyebrow text-brand-secondary flex items-center gap-2.5 mb-3">
+            <p className="eyebrow text-[10.5px] sm:text-xs text-brand-secondary flex items-center gap-2.5 mb-2">
               <span className="w-6 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
               Our Core Capabilities
             </p>
@@ -189,7 +189,7 @@ export function ServicesExplorer() {
                       {svc.num}
                     </span>
                     <span
-                      className={`font-heading font-bold text-[15px] truncate ${
+                      className={`font-heading font-bold text-[14px] sm:text-[15px] truncate ${
                         isOpen ? 'text-brand-forest' : 'text-charcoal'
                       }`}
                     >

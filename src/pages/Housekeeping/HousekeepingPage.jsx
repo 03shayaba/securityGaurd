@@ -95,7 +95,7 @@ export default function HousekeepingPage() {
                 <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-red-dark shrink-0" />
                 <span>Total Quality Management</span>
               </p>
-              <h2 className="font-heading font-extrabold text-brand-forest text-[1.7rem] leading-[1.14] tracking-[-0.025em] sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="display-h2 text-brand-forest">
                 Clean environments reflect organizational discipline.
               </h2>
               <p className="text-[14.5px] sm:text-base text-muted leading-relaxed">
@@ -120,7 +120,7 @@ export default function HousekeepingPage() {
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal className="max-w-2xl mb-6 sm:mb-10">
             <p className="eyebrow text-[11px] sm:text-xs text-brand-secondary mb-2">Scope of Work</p>
-            <h2 className="font-heading font-extrabold text-brand-forest text-[1.65rem] leading-[1.14] tracking-[-0.025em] sm:text-4xl">
+            <h2 className="display-h2 text-brand-forest">
               What Our Housekeeping Covers.
             </h2>
           </Reveal>

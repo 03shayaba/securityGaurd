@@ -57,24 +57,26 @@ export function BranchNetworkSection() {
                       key={branch.id}
                       type="button"
                       onClick={() => setSelectedId(branch.id)}
-                      className={`text-left p-2.5 sm:p-4 rounded-card border transition-all flex items-start justify-between gap-1.5 sm:gap-3 ${
+                      className={`text-left p-3 sm:p-4 rounded-card border transition-all flex items-start justify-between gap-2 sm:gap-3 ${
+                        branch.isCorporate ? 'col-span-2' : ''
+                      } ${
                         isActive
                           ? 'bg-brand-forest text-white border-brand-forest shadow-subtle'
                           : 'bg-ivory hover:bg-sage/70 text-charcoal border-line'
                       }`}
                     >
-                      <div className="flex items-start gap-2 sm:gap-3 min-w-0">
+                      <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
                         <MapPin
-                          className={`w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 mt-0.5 shrink-0 ${
+                          className={`w-4 h-4 mt-0.5 shrink-0 ${
                             isActive ? 'text-brand-red' : 'text-brand-secondary'
                           }`}
                         />
                         <div className="min-w-0">
-                          <div className="font-heading font-bold text-[13px] sm:text-base leading-tight truncate">
+                          <div className="font-heading font-bold text-[13.5px] sm:text-base leading-tight">
                             {branch.city}
                           </div>
                           <div
-                            className={`text-[10.5px] sm:text-xs mt-0.5 sm:mt-1 truncate ${
+                            className={`text-[11px] sm:text-xs mt-1 leading-snug ${
                               isActive ? 'text-sage/80' : 'text-muted'
                             }`}
                           >
@@ -84,7 +86,7 @@ export function BranchNetworkSection() {
                       </div>
                       {branch.isCorporate && (
                         <span
-                          className={`text-[9px] sm:text-[10px] uppercase tracking-wider font-bold px-1.5 sm:px-2 py-0.5 rounded shrink-0 ${
+                          className={`text-[9.5px] sm:text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded shrink-0 ${
                             isActive
                               ? 'bg-brand-red-dark text-white'
                               : 'bg-sage text-brand-green'

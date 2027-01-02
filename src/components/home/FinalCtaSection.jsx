@@ -13,7 +13,7 @@ export function FinalCtaSection() {
           <p className="eyebrow text-[10.5px] sm:text-xs text-sage/90 mb-2.5 sm:mb-4">
             Start a Conversation
           </p>
-          <h2 className="font-heading font-extrabold text-white text-[1.65rem] leading-[1.12] tracking-[-0.025em] sm:text-4xl lg:text-[3.1rem]">
+          <h2 className="display-h2 text-white">
             Let&apos;s Build a Safer,
             <br />
             Better-Managed Workplace.
