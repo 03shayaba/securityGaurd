@@ -153,6 +153,34 @@
   background: var(--color-secondary-green);
 }
 
+/* Tactile corporate 3D card depth (layered shadow + crisp bottom bevel) */
+.card-3d {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-bottom: 4px solid #cfdcd0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 4px rgba(6, 43, 25, 0.04),
+    0 12px 24px -10px rgba(6, 43, 25, 0.11),
+    0 22px 40px -18px rgba(6, 43, 25, 0.09);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+  will-change: transform;
+}
+
+.card-3d:hover {
+  border-color: #b7cdb9;
+  border-bottom-color: var(--color-primary-green);
+  transform: translateY(-5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 8px rgba(6, 43, 25, 0.06),
+    0 18px 34px -10px rgba(6, 43, 25, 0.16),
+    0 32px 52px -20px rgba(6, 43, 25, 0.14);
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -160,5 +188,9 @@
   }
   .animate-marquee {
     animation: none;
+  }
+  .card-3d,
+  .card-3d:hover {
+    transform: none;
   }
 }

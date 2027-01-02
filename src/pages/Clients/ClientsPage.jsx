@@ -3,20 +3,30 @@ import { Link } from 'react-router-dom';
 import {
   ChevronRight,
   Building2,
-  Factory,
-  Radio,
+  Car,
   GraduationCap,
+  HeartPulse,
+  Home,
+  Landmark,
+  ShoppingBag,
+  Smartphone,
+  Wifi,
 } from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
 import { FinalCtaSection } from '@/components/home/FinalCtaSection';
-import { CLIENT_GROUPS } from '@/data/clients';
+import { CLIENT_GROUPS, CLIENT_SECTORS } from '@/data/clients';
 import { IMAGES } from '@/data/images';
 
-const GROUP_ICONS = {
-  'Business Parks & Real Estate': Building2,
-  'Automotive & Manufacturing': Factory,
-  'Telecom & Digital Commerce': Radio,
-  'Government, Education & Healthcare': GraduationCap,
+const SECTOR_ICONS = {
+  business: Building2,
+  realestate: Home,
+  auto: Car,
+  tech: Smartphone,
+  telecom: Wifi,
+  commerce: ShoppingBag,
+  govt: Landmark,
+  healthcare: HeartPulse,
+  education: GraduationCap,
 };
 
 export default function ClientsPage() {
@@ -78,40 +88,65 @@ export default function ClientsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-start">
-            {CLIENT_GROUPS.map((group) => {
-              const Icon = GROUP_ICONS[group.label] || Building2;
-              return (
-                <div
-                  key={group.label}
-                  className="rounded-xl overflow-hidden border border-line bg-white shadow-subtle"
-                >
-                  {/* Clean Dark Forest Header Bar — no count pill, no arrow */}
+          <div className="space-y-6 lg:space-y-10">
+            {CLIENT_GROUPS.map((group) => (
+              <div key={group.label}>
+                {/* Mobile: Clean grouped list card */}
+                <div className="lg:hidden rounded-xl overflow-hidden border border-line bg-white shadow-subtle">
                   <div className="w-full bg-brand-forest text-white px-4 sm:px-5 py-3.5">
                     <h2 className="font-heading font-bold text-[15px] sm:text-base leading-snug">
                       {group.label}
                     </h2>
                   </div>
-
-                  {/* Client Rows — always visible */}
                   <ul className="divide-y divide-line">
-                    {group.items.map((name) => (
-                      <li
-                        key={name}
-                        className="px-4 sm:px-5 py-3 flex items-center gap-3.5 hover:bg-ivory/70 transition-colors"
-                      >
-                        <span className="w-9 h-9 rounded-lg bg-sage text-brand-green flex items-center justify-center shrink-0">
-                          <Icon className="w-4.5 h-4.5" strokeWidth={1.75} />
-                        </span>
-                        <span className="font-heading font-bold text-[14.5px] sm:text-[15px] text-brand-forest">
-                          {name}
-                        </span>
-                      </li>
-                    ))}
+                    {group.items.map((name) => {
+                      const Icon = SECTOR_ICONS[CLIENT_SECTORS[name]] || Building2;
+                      return (
+                        <li
+                          key={name}
+                          className="px-4 sm:px-5 py-3 flex items-center gap-3.5"
+                        >
+                          <span className="w-9 h-9 rounded-lg bg-sage text-brand-green flex items-center justify-center shrink-0">
+                            <Icon className="w-4.5 h-4.5" strokeWidth={1.75} />
+                          </span>
+                          <span className="font-heading font-bold text-[14.5px] sm:text-[15px] text-brand-forest">
+                            {name}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
-              );
-            })}
+
+                {/* Desktop: Full-width sector header + individual client cards grid */}
+                <div className="hidden lg:block">
+                  <div className="flex items-center gap-3 pb-3 mb-5 border-b border-line">
+                    <span className="w-1.5 h-5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                    <h2 className="font-heading font-bold text-xl text-brand-forest tracking-tight">
+                      {group.label}
+                    </h2>
+                  </div>
+                  <div className="grid grid-cols-3 xl:grid-cols-5 gap-4">
+                    {group.items.map((name) => {
+                      const Icon = SECTOR_ICONS[CLIENT_SECTORS[name]] || Building2;
+                      return (
+                        <div
+                          key={name}
+                          className="bg-white border border-line hover:border-brand-secondary rounded-xl p-5 flex flex-col items-center justify-center text-center gap-3 shadow-subtle hover:-translate-y-0.5 transition-all duration-200 min-h-[124px]"
+                        >
+                          <span className="w-11 h-11 rounded-xl bg-brand-forest text-white flex items-center justify-center shrink-0">
+                            <Icon className="w-5 h-5" strokeWidth={1.75} />
+                          </span>
+                          <span className="font-heading font-bold text-[15px] text-brand-forest leading-snug">
+                            {name}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
 
           <p className="text-[11px] sm:text-xs text-muted mt-8 pt-4 border-t border-line">

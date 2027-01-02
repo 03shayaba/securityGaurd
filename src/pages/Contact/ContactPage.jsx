@@ -26,7 +26,7 @@ export default function ContactPage() {
         imageAlt="NCR Guarding Solutions corporate contact"
       />
 
-      <section className="py-16 lg:py-24 bg-ivory">
+      <section className="py-7 sm:py-12 lg:py-20 bg-ivory">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Direct Contact Panel */}
@@ -78,71 +78,90 @@ export default function ContactPage() {
             </Reveal>
 
             {/* Office Addresses */}
-            <div className="lg:col-span-7 space-y-5">
-              <Reveal className="bg-white border border-line rounded-panel p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="eyebrow text-brand-secondary mb-1">Headquarters</p>
-                    <h3 className="font-heading font-bold text-xl text-brand-forest">
-                      Corporate Office (Noida / Gautam Buddha Nagar)
-                    </h3>
-                    <p className="text-sm text-muted leading-relaxed mt-2 flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-brand-red-dark shrink-0 mt-1" />
-                      <span>{COMPANY.corporateOffice.address}</span>
-                    </p>
-                  </div>
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+              <Reveal className="bg-white border border-line rounded-panel p-5 sm:p-6">
+                <p className="eyebrow text-[10.5px] sm:text-xs text-brand-secondary mb-1.5">
+                  Headquarters
+                </p>
+                <h3 className="font-heading font-bold text-lg sm:text-xl text-brand-forest leading-snug">
+                  Corporate Office (Noida / Gautam Buddha Nagar)
+                </h3>
+                <p className="text-[13px] sm:text-sm text-muted leading-relaxed mt-2.5 flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-brand-red-dark shrink-0 mt-0.5" />
+                  <span>{COMPANY.corporateOffice.address}</span>
+                </p>
+                <div className="mt-4 pt-3 border-t border-line">
                   <a
                     href={COMPANY.corporateOffice.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-green hover:underline shrink-0"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-green hover:text-brand-red-dark transition-colors"
                   >
-                    Maps <ExternalLink className="w-3.5 h-3.5" />
+                    Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </Reveal>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 {BRANCHES.filter((b) => b.id === 'east-delhi' || b.id === 'faridabad').map((b) => (
-                  <Reveal key={b.id} className="bg-white border border-line rounded-panel p-6">
-                    <p className="eyebrow text-brand-secondary mb-1">{b.label}</p>
-                    <h3 className="font-heading font-bold text-lg text-brand-forest">{b.city}</h3>
-                    <p className="text-xs text-muted leading-relaxed mt-2">{b.address}</p>
-                    <a
-                      href={b.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-brand-green mt-3 hover:underline"
-                    >
-                      Open in Google Maps <ExternalLink className="w-3 h-3" />
-                    </a>
+                  <Reveal
+                    key={b.id}
+                    className="bg-white border border-line rounded-panel p-5 sm:p-6 flex flex-col justify-between"
+                  >
+                    <div>
+                      <p className="eyebrow text-[10.5px] sm:text-xs text-brand-secondary mb-1.5">
+                        {b.label}
+                      </p>
+                      <h3 className="font-heading font-bold text-lg text-brand-forest leading-snug">
+                        {b.city}
+                      </h3>
+                      <p className="text-[13px] sm:text-sm text-muted leading-relaxed mt-2.5 flex items-start gap-2">
+                        <MapPin className="w-4 h-4 text-brand-red-dark shrink-0 mt-0.5" />
+                        <span>{b.address}</span>
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-line">
+                      <a
+                        href={b.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-green hover:text-brand-red-dark transition-colors"
+                      >
+                        Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </Reveal>
                 ))}
               </div>
 
-              <Reveal className="bg-white border border-line rounded-panel p-6 sm:p-7">
-                <h3 className="font-heading font-bold text-lg text-brand-forest mb-4">
-                  Direct Branch Representatives
-                </h3>
+              <Reveal className="bg-white border border-line rounded-panel overflow-hidden">
+                <div className="bg-brand-forest text-white px-5 py-3.5 sm:px-6">
+                  <h3 className="font-heading font-bold text-base sm:text-lg leading-snug">
+                    Direct Branch Representatives
+                  </h3>
+                </div>
                 <div className="divide-y divide-line">
                   {BRANCHES.filter(
                     (b) => !['east-delhi', 'faridabad'].includes(b.id)
                   ).map((b) => (
                     <div
                       key={b.id}
-                      className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="px-4 py-3.5 sm:px-6 flex items-center justify-between gap-3 hover:bg-ivory/70 transition-colors"
                     >
-                      <div>
-                        <span className="font-heading font-bold text-sm text-brand-forest">
+                      <div className="min-w-0">
+                        <div className="font-heading font-bold text-[14.5px] sm:text-[15px] text-brand-forest leading-tight">
                           {b.city}
-                        </span>
-                        <span className="text-sm text-muted ml-2">— {b.contactPerson}</span>
+                        </div>
+                        <div className="text-xs sm:text-[13px] text-muted mt-0.5 truncate">
+                          {b.contactPerson}
+                        </div>
                       </div>
                       <a
                         href={b.phoneHref}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-green hover:text-brand-red-dark"
+                        className="group inline-flex items-center gap-1.5 bg-sage hover:bg-brand-forest text-brand-forest hover:text-white text-xs sm:text-[13px] font-semibold px-3 py-2 rounded-lg transition-colors shrink-0 whitespace-nowrap"
                       >
-                        <Phone className="w-3.5 h-3.5" /> {b.phoneDisplay}
+                        <Phone className="w-3.5 h-3.5 text-brand-red-dark group-hover:text-brand-red shrink-0" />
+                        <span>{b.phoneDisplay}</span>
                       </a>
                     </div>
                   ))}

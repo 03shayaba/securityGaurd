@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Info, Mail, Copy, Check, Upload, Briefcase } from 'lucide-react';
+import { Mail, Copy, Check, Upload, Briefcase } from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
 import { PageHero } from '@/components/common/PageHero';
 import { Reveal } from '@/components/common/Reveal';
@@ -118,11 +118,11 @@ export default function CareersPage() {
         imageAlt="NCR Guarding Solutions uniformed team"
       />
 
-      <section className="py-16 lg:py-24 bg-ivory">
+      <section className="py-7 sm:py-12 lg:py-20 bg-ivory">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             {/* Left Info */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-5 flex flex-col gap-6">
               <Reveal className="bg-white border border-line rounded-panel p-6 sm:p-7">
                 <div className="flex items-center gap-2.5 text-brand-forest font-heading font-bold text-lg mb-4">
                   <Briefcase className="w-5 h-5 text-brand-red-dark" />
@@ -138,19 +138,21 @@ export default function CareersPage() {
                 </ul>
               </Reveal>
 
-              <Reveal className="bg-sage/60 border border-line rounded-panel p-6 sm:p-7 space-y-4">
-                <h3 className="font-heading font-bold text-lg text-brand-forest">
-                  Baseline Guard Eligibility
-                </h3>
-                <ul className="space-y-2 text-sm text-charcoal">
-                  {ELIGIBILITY_CRITERIA.guard.slice(0, 5).map((r) => (
-                    <li key={r.criterion} className="flex justify-between gap-2">
-                      <span className="text-muted">{r.criterion}</span>
-                      <span className="font-medium text-right">{r.requirement}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-xs text-muted pt-2 border-t border-line">
+              <Reveal className="bg-sage/60 border border-line rounded-panel p-6 sm:p-7 flex flex-col justify-between flex-1 gap-4">
+                <div className="space-y-4">
+                  <h3 className="font-heading font-bold text-lg text-brand-forest">
+                    Baseline Guard Eligibility
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-charcoal">
+                    {ELIGIBILITY_CRITERIA.guard.slice(0, 5).map((r) => (
+                      <li key={r.criterion} className="flex justify-between gap-3 py-1 border-b border-line/50 last:border-0">
+                        <span className="text-muted">{r.criterion}</span>
+                        <span className="font-medium text-right">{r.requirement}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="text-xs text-muted pt-3 border-t border-line leading-relaxed">
                   Supervisors require graduation in any subject, residence proof, police
                   verification, photographs and experience certificate.
                 </p>
@@ -158,20 +160,16 @@ export default function CareersPage() {
             </div>
 
             {/* Right Form */}
-            <Reveal delay={0.08} className="lg:col-span-7">
-              <div className="bg-white border border-line rounded-panel p-5 sm:p-8 shadow-subtle">
+            <Reveal delay={0.08} className="lg:col-span-7 flex">
+              <div className="bg-white border border-line rounded-panel p-5 sm:p-8 shadow-subtle w-full flex flex-col">
                 <h2 className="font-heading font-bold text-2xl text-brand-forest">
                   Job Interest Form
                 </h2>
-                <div className="mt-4 mb-6 flex items-start gap-2.5 p-3.5 rounded-lg bg-sage/60 border border-line text-xs text-charcoal leading-relaxed">
-                  <Info className="w-4 h-4 text-brand-secondary shrink-0 mt-0.5" />
-                  <span>
-                    Frontend-only notice: No online backend endpoint is connected yet. Submitting
-                    this form validates your details and prepares an email summary you can send
-                    directly to {COMPANY.email} (attach your resume file manually in your email
-                    app).
-                  </span>
-                </div>
+                <p className="mt-1.5 mb-6 text-sm text-muted leading-relaxed">
+                  Fill in your details below and we will prepare your application email to{' '}
+                  <span className="font-medium text-charcoal">{COMPANY.email}</span> (remember to
+                  attach your resume file before sending).
+                </p>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -271,7 +269,7 @@ export default function CareersPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-1.5">
-                      Resume Selection (PDF / DOC / DOCX, max 5 MB — validated locally)
+                      Upload Resume (PDF, DOC, DOCX · Max 5 MB)
                     </label>
                     <label className="flex items-center justify-between gap-3 rounded-lg border border-dashed border-brand-secondary/50 bg-ivory px-4 py-3.5 cursor-pointer hover:bg-sage/40 transition-colors">
                       <div className="flex items-center gap-3 text-sm text-charcoal truncate">
@@ -304,7 +302,7 @@ export default function CareersPage() {
                 {summaryText && (
                   <div className="mt-7 pt-6 border-t border-line space-y-4">
                     <p className="text-sm font-semibold text-brand-forest">
-                      Your enquiry summary is ready (not uploaded to a server):
+                      Your application summary is ready:
                     </p>
                     <pre className="bg-ivory border border-line rounded-lg p-4 text-xs text-charcoal whitespace-pre-wrap font-mono">
                       {summaryText}

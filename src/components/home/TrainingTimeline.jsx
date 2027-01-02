@@ -62,7 +62,7 @@ export function TrainingTimeline() {
                     <span
                       className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold tabular-nums border-2 transition-all duration-200 ${
                         isActive
-                          ? 'bg-brand-red-dark border-brand-red-dark text-white ring-4 ring-brand-red/15 scale-105'
+                          ? 'bg-brand-forest border-brand-forest text-white ring-4 ring-brand-green/15 scale-105'
                           : isDone
                           ? 'bg-brand-green border-brand-green text-white'
                           : 'bg-white border-line text-muted group-hover:border-brand-secondary group-hover:text-brand-forest'
@@ -93,7 +93,7 @@ export function TrainingTimeline() {
             className="bg-white border border-line rounded-panel p-6 sm:p-8 shadow-subtle flex items-center justify-between gap-8"
           >
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-red-dark">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-secondary">
                 <span className="w-5 h-0.5 bg-brand-red inline-block" aria-hidden="true" />
                 Stage {SELECTION_PROCESS[activeStep].step} of 07
               </div>

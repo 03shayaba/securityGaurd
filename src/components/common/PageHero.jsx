@@ -113,7 +113,7 @@ export function PageHero({
 
         {(description || children) && (
           <div className="bg-ivory border-b border-line">
-            <div className="px-5 sm:px-8 py-5">
+            <div className="px-5 sm:px-8 py-4">
               <span className="block w-8 h-[3px] bg-brand-red mb-3" aria-hidden="true" />
               {description && (
                 <p className="text-[14px] sm:text-[15px] text-charcoal leading-relaxed">

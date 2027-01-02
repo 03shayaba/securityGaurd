@@ -53,7 +53,7 @@ export function PantryCommitment() {
           <Reveal delay={0.12} className="lg:col-span-5">
             <div className="rounded-panel overflow-hidden border border-white/15 shadow-elevated aspect-[4/3]">
               <img
-                src={IMAGES.servicePantry}
+                src={IMAGES.servicePantryFeature}
                 alt="Uniformed Indian pantry attendant preparing refreshments in a corporate boardroom"
                 loading="lazy"
                 className="w-full h-full object-cover"

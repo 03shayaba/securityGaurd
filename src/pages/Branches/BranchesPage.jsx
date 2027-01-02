@@ -25,7 +25,7 @@ export default function BranchesPage() {
         imageAlt="Regional security operations team"
       />
 
-      <section className="py-16 lg:py-24 bg-ivory">
+      <section className="py-7 sm:py-12 lg:py-20 bg-ivory">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {BRANCHES.map((branch) => (

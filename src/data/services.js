@@ -7,7 +7,7 @@ export const SERVICE_CATEGORIES = [
     shortTitle: 'Security',
     description:
       'Disciplined, verified guarding manpower for corporate campuses, industrial sites, residential societies and live events.',
-    image: IMAGES.heroGuard,
+    image: IMAGES.serviceSecurityGuard,
   },
   {
     id: 'facility',
@@ -33,7 +33,7 @@ export const FEATURED_SERVICES = [
     slug: 'security-guarding',
     title: 'Security Guarding',
     category: 'security',
-    image: IMAGES.heroGuard,
+    image: IMAGES.serviceSecurityGuard,
     shortDescription:
       'Uniformed guards trained for access control, visitor management, patrolling, material movement logs and disciplined gate supervision.',
     benefits: [
@@ -62,7 +62,7 @@ export const FEATURED_SERVICES = [
     slug: 'facility-management',
     title: 'Facility Management',
     category: 'facility',
-    image: IMAGES.aboutFacility,
+    image: IMAGES.serviceFacilityMgmt,
     shortDescription:
       'Integrated workplace upkeep combining maintenance staff, lift operators, horticulture and housekeeping under coordinated supervision.',
     benefits: [
@@ -76,7 +76,7 @@ export const FEATURED_SERVICES = [
     slug: 'event-security',
     title: 'Event Security',
     category: 'security',
-    image: IMAGES.heroEvent,
+    image: IMAGES.serviceEventSecurity,
     shortDescription:
       'Structured crowd guidance, entry screening, VIP lane support, parking attendants and traffic marshals for exhibitions and gatherings.',
     benefits: [
@@ -132,7 +132,7 @@ export const FEATURED_SERVICES = [
     slug: 'manpower-supply',
     title: 'Manpower Supply',
     category: 'facility',
-    image: IMAGES.aboutTeam,
+    image: IMAGES.serviceManpowerSupply,
     shortDescription:
       'Dependable staffing support across corporate, industrial, healthcare and commercial premises aligned with statutory registrations.',
     benefits: [
@@ -150,7 +150,7 @@ export const ALL_SERVICES = [
     title: 'Uniformed Security Guards',
     category: 'security',
     icon: 'ShieldCheck',
-    image: IMAGES.heroGuard,
+    image: IMAGES.serviceSecurityGuard,
     summary: 'Disciplined uniformed guards for round-the-clock gate control, visitor logging, patrolling and asset protection.',
     overview:
       'Our uniformed security guards represent the first point of contact at your premises. Each guard is screened against defined physical, educational and verification standards before receiving site-specific briefing on post orders, entry registers, material movement documentation and escalation protocols.',

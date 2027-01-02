@@ -26,7 +26,7 @@ export default function IndustriesPage() {
         imageAlt="Modern Indian corporate business park"
       />
 
-      <section className="py-16 lg:py-24 bg-ivory">
+      <section className="py-7 sm:py-12 lg:py-20 bg-ivory">
         <div className="max-w-site mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
           {INDUSTRIES.map((ind, idx) => (
             <Reveal
@@ -42,6 +42,7 @@ export default function IndustriesPage() {
                   src={ind.image}
                   alt={ind.title}
                   loading="lazy"
+                  style={{ objectPosition: ind.imagePosition || 'center center' }}
                   className="w-full h-full object-cover"
                 />
               </div>

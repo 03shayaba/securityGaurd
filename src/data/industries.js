@@ -30,8 +30,8 @@ export const INDUSTRIES = [
     num: '03',
     tag: 'Branches & Offices',
     title: 'Banking & Financial Institutions',
-    image: IMAGES.heroGuard,
-    imagePosition: '76% 18%',
+    image: IMAGES.industryBanking,
+    imagePosition: '50% 22%',
     span: 'sm:col-span-1 lg:col-span-1',
     description:
       'Disciplined static guarding, licensed armed guard support where mandated, and courteous branch upkeep for financial environments.',
@@ -102,8 +102,8 @@ export const INDUSTRIES = [
     num: '09',
     tag: 'Gated Communities',
     title: 'Residential Societies',
-    image: IMAGES.aboutFacility,
-    imagePosition: '50% 20%',
+    image: IMAGES.industryResidential,
+    imagePosition: '50% 28%',
     span: 'sm:col-span-1 lg:col-span-1',
     description:
       'Courteous visitor entry verification, night patrolling, horticulture upkeep and maintenance support for gated communities.',
@@ -114,8 +114,8 @@ export const INDUSTRIES = [
     num: '10',
     tag: 'Conferences & Expos',
     title: 'Events & Exhibitions',
-    image: IMAGES.heroEvent,
-    imagePosition: '70% 20%',
+    image: IMAGES.industryEvents,
+    imagePosition: '50% 25%',
     span: 'sm:col-span-2 lg:col-span-2',
     description:
       'Structured crowd management, ticket collection, VIP protection, parking coordination and female security lanes for organized events.',

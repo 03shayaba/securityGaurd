@@ -1,3 +1,24 @@
+export const CLIENT_SECTORS = {
+  'WTC Noida': 'business',
+  Vivo: 'tech',
+  Jio: 'telecom',
+  Airtel: 'telecom',
+  Meesho: 'commerce',
+  Mahindra: 'auto',
+  Hero: 'auto',
+  Honda: 'auto',
+  'Maruti Suzuki': 'auto',
+  'UP Jal Nigam (Gramin)': 'govt',
+  NDMC: 'govt',
+  'Procapitus Business Park': 'business',
+  Supertech: 'realestate',
+  'Amrapali Group': 'realestate',
+  Gaurs: 'realestate',
+  Santosh: 'healthcare',
+  'IIMT Group of Colleges': 'education',
+  'Florence International School': 'education',
+};
+
 export const CLIENTS = [
   'WTC Noida',
   'Vivo',
